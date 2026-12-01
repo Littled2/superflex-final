@@ -32,6 +32,8 @@ SEAL_VOXELS = 3               # voxels used to close gaps in the mesh before fil
 FRAME_STEP = 1                # fit every frame
 SEED = 0
 
+
+
 def average_shape(run_folder):
     """Each primitive's size, roundness and taper, averaged over every frame of a run."""
     handlers = []
@@ -43,8 +45,12 @@ def average_shape(run_folder):
     return output_dict
 
 
+
+
 def save_frame(out_folder, frame, handler):
     handler.save_npz(os.path.join(out_folder, f"frame_{frame:04d}.npz"))
+
+
 
 def fit_animation(animation, tracked_points, normalisation, out_folder, start_handler, shape_free,
                   averaged_shape=None, pose_anchor_weight=0.0):
@@ -122,6 +128,7 @@ def fit_animation(animation, tracked_points, normalisation, out_folder, start_ha
               open(os.path.join(out_folder, "report.json"), "w"), indent=2)
     print(f"done -> {out_folder}  ({time.time() - start_time:.0f}s)")
 
+
 def set_seeds(s=42):
     np.random.seed(s)
     torch.manual_seed(s)
@@ -143,6 +150,8 @@ def main(argv=None):
     free_average_output_directory = os.path.join(OUT_FOLDER, "shape_free")
     #get averages
     fit_animation(anime_file, tracked_points, norm_center, free_average_output_directory, primitive_translated_to_input, shape_free=True)
+
+    torch._dynamo.reset() # Makes second pass run in a second process
 
     set_seeds(SEED)
 
