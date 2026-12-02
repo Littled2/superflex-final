@@ -101,6 +101,60 @@ def rotation_jitter(previous, current, previous_points, current_points, labels):
     return float(np.mean(angles))
 
 
+def position_jitter(previous, current, previous_points, current_points, labels, size):
+    """
+    Position version of rotation_jitter: per primitive, how far its centre ends up from where it
+    would be if it had moved rigidly with its own surface points, as a % of the animal's size
+
+    """
+
+    errors = []
+
+    # Define the existing primitives
+    exists = np.asarray(current.exist[0]).reshape(-1) > 0.5
+
+    for primitive in np.flatnonzero(exists):
+
+        # Find the points for this primitive
+        own = np.flatnonzero(labels == primitive)
+
+        # Skip is sub 30 points
+        if len(own) < 30:
+            continue
+
+        # How its points moved (the same Kabsch fit rotation_jitter uses), applied to its old centre
+        points_rotation, points_translation, _ = kabsch(previous_points[own], current_points[own])
+        expected = points_rotation @ np.asarray(previous.translation[0, primitive]) + points_translation
+
+        errors.append(np.linalg.norm(np.asarray(current.translation[0, primitive]) - expected) / size)
+
+    return 100.0 * float(np.mean(errors))
+
+
+def bend_vectors(handler, size):
+    """
+    Each primitive's bending as one vector: per axis, strength * (cos direction, sin direction),
+    with strength scaled by the animal's size. Avoids fake jumps in direction when nearly straight
+
+    """
+
+    bending = np.asarray(handler.bending[0]).reshape(-1, 3, 2)
+    strength, direction = bending[..., 0] * size, bending[..., 1]
+    return np.stack([strength * np.cos(direction), strength * np.sin(direction)], axis=-1).reshape(len(bending), 6)
+
+
+def bending_jitter(before, now, after, size):
+    """
+    Per primitive, the size of the frame-to-frame change in bending's own change (second difference)
+    over three consecutive frames. 0 = bending changes steadily
+
+    """
+
+    exists = np.flatnonzero(np.asarray(now.exist[0]).reshape(-1) > 0.5)
+    b0, b1, b2 = (bend_vectors(handler, size)[exists] for handler in (before, now, after))
+    return float(np.mean(np.linalg.norm(b2 - 2 * b1 + b0, axis=1)))
+
+
 def summarise(per_frame):
     """
     Returns summary metrics across all frames
@@ -112,7 +166,9 @@ def summarise(per_frame):
         "f_score": True,
         "iou": True,
         "label_stability": True,
-        "rotation_jitter": False
+        "rotation_jitter": False,
+        "position_jitter": False,
+        "bending_jitter": False
     }
 
     summary = {}
@@ -191,15 +247,24 @@ def evaluate_run(run_folder, device="cpu", mesh_resolution=100, true_samples=100
         print(f"Frame: {frame} - Chamfer: {scores['chamfer_l1']:.3f}, F-score: {scores['f_score']:.3f}, IoU: {scores['iou']:.3f}, Stability: {scores['label_stability']:.3f}")
 
 
-    # Compute rotation jitter between frames
+    # Compute rotation and position jitter between frames
     for previous, current in zip(frames[:-1], frames[1:]):
         per_frame[current]["rotation_jitter"] = rotation_jitter(handlers[previous], handlers[current], surface_points[previous], surface_points[current], labels)
+        per_frame[current]["position_jitter"] = position_jitter(handlers[previous], handlers[current], surface_points[previous], surface_points[current], labels, size)
+
+    # Compute bending jitter over each three consecutive frames
+    for before, now, after in zip(frames[:-2], frames[1:-1], frames[2:]):
+        per_frame[now]["bending_jitter"] = bending_jitter(handlers[before], handlers[now], handlers[after], size)
+
+    # Summarise, and record compactness (primitives in use; fixed from frame 0)
+    summary = summarise(per_frame)
+    summary["n_primitives"] = int((np.asarray(handlers[frames[0]].exist[0]).reshape(-1) > 0.5).sum())
 
     # Output results to file
     result = {
         "run": os.path.abspath(run_folder),
         "seal_voxels": seal_voxels,
-        "summary": summarise(per_frame),
+        "summary": summary,
         "per_frame": per_frame
     }
 
