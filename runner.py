@@ -12,25 +12,12 @@ from superflex.utils.predictions_handler import PredictionHandler
 from sfdt4d.metrics import evaluate_run
 from sfdt4d.consistent import (ConsistentSQOptimization, PredictionHandler, load_model, get_predictions,
                                single_handler, run_stage, evaluate, surface_labels,
-                               transfer_by_procrustes, POSE, DEFORMATION, SHAPE)
+                               transfer_by_procrustes)
 from sfdt4d.dt4d import read_anime, sample_tracked_points, inside_outside_points, normalisation_from
 
-# --- settings ---------------------------------------------------------------
-ANIMATION_PATH = "data/DT4D/animals/duck_fly/duck_fly.anime"
-OUT_FOLDER = "results/duck_fly"
-CHECKPOINT_FOLDER = "checkpoints/superflex"   # SuperFlex's ckpt.pt + config.yaml
-DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-EVALUATE = True               # score the result against the ground truth when done
-AVERAGE_SHAPE = True          # Nyana's average shape (pass 1 + average); False = frame 0's shape
 
-POSE_ANCHOR_WEIGHT = 10.0
-STEPS_FRAME_0 = 1000          # refinement steps on frame 0
-STEPS_POSE_ONLY = 200         # pose-only steps on each later frame
-STEPS_ALL = 500               # then steps on everything that is not fixed, on each later frame
-POSE_LEARNING_RATE_BOOST = 5.0  # learning-rate multiplier for the pose-only steps
-SEAL_VOXELS = 3               # voxels used to close gaps in the mesh before filling
-FRAME_STEP = 1                # fit every frame
-SEED = 0
+
+
 
 def average_shape(run_folder):
     """Each primitive's size, roundness and taper, averaged over every frame of a run."""
@@ -43,11 +30,18 @@ def average_shape(run_folder):
     return output_dict
 
 
+
+
 def save_frame(out_folder, frame, handler):
     handler.save_npz(os.path.join(out_folder, f"frame_{frame:04d}.npz"))
 
-def fit_animation(animation, tracked_points, normalisation, out_folder, start_handler, shape_free,
-                  averaged_shape=None, pose_anchor_weight=0.0):
+
+
+def fit_animation(animation, animation_path, tracked_points, normalisation, out_folder, start_handler, shape_free,
+                  pose_anchor_weight, seal_voxels, steps_frame_0, steps_pose_only, steps_all, pose_learning_rate_boost,
+                  frame_step, reg_handler_keys, reg_pose, reg_deformation, reg_shape, reg_base_learning_rate,
+                  averaged_shape=None, device="cpu", seed=42):
+    
     os.makedirs(out_folder, exist_ok=True)
     faces, start_time = animation.faces, time.time()
     
@@ -56,17 +50,17 @@ def fit_animation(animation, tracked_points, normalisation, out_folder, start_ha
     surface_points = tracked_points.points(vertices, faces)
 
     #process points
-    handler = single_handler(start_handler, 0, surface_points, "frame_0")
+    handler = single_handler(start_handler, 0, surface_points, "frame_0", reg_handler_keys)
     if averaged_shape is not None:
         for key, value in averaged_shape.items():
             getattr(handler, key)[0] = value
     
     #fill out point cloud, mark each point as either inside or outside shape
-    points, in_out = inside_outside_points(vertices, faces, seed=SEED, seal_voxels=SEAL_VOXELS)
+    points, in_out = inside_outside_points(vertices, faces, seed=seed, seal_voxels=seal_voxels)
 
-    optimiser = ConsistentSQOptimization(handler, surface_points, points, in_out, normalisation, fix_shape=averaged_shape is not None, device=DEVICE)
+    optimiser = ConsistentSQOptimization(handler, surface_points, points, in_out, normalisation, reg_shape=reg_shape, fix_shape=averaged_shape is not None, device=device)
     #run some optimization
-    run_stage(optimiser, POSE + DEFORMATION + SHAPE, STEPS_FRAME_0, tag="frame 0")
+    run_stage(optimiser, reg_pose + reg_deformation + reg_shape, steps_frame_0, reg_base_learning_rate, tag="frame 0")
 
     report = {0: evaluate(optimiser)}
 
@@ -83,23 +77,24 @@ def fit_animation(animation, tracked_points, normalisation, out_folder, start_ha
     print(f"frame 0: iou {report[0]['iou']:.3f}, {int((np.asarray(handler.exist[0]) > 0.5).sum())} primitives")
 
     #later frames
-    frames = list(range(FRAME_STEP, animation.n_frames, FRAME_STEP))
+    frames = list(range(frame_step, animation.n_frames, frame_step))
     if frames and frames[-1] != animation.n_frames - 1:
         frames.append(animation.n_frames - 1)
     previous_points = surface_points
     for frame in frames:
         vertices = animation.frame(frame)
         surface_points = tracked_points.points(vertices, faces)
-        handler = single_handler(handler, 0, surface_points, f"frame_{frame}")
+        handler = single_handler(handler, 0, surface_points, f"frame_{frame}", reg_handler_keys)
         transfer_by_procrustes(handler, labels, previous_points, surface_points)
-        points, in_out = inside_outside_points(vertices, faces, seed=SEED, seal_voxels=SEAL_VOXELS)
+        points, in_out = inside_outside_points(vertices, faces, seed=seed, seal_voxels=seal_voxels)
         optimiser = ConsistentSQOptimization(handler, surface_points, points, in_out, normalisation,
                                              labels=labels, fix_shape=not shape_free,
                                              shape=None if shape_free else frame_0_shape,
-                                             pose_anchor_weight=pose_anchor_weight, device=DEVICE)
-        run_stage(optimiser, POSE, STEPS_POSE_ONLY,
-                  learning_rate_multiplier={name: POSE_LEARNING_RATE_BOOST for name in POSE}, tag=f"{frame} pose")
-        run_stage(optimiser, POSE + DEFORMATION + SHAPE, STEPS_ALL, tag=f"{frame} all")
+                                             reg_shape=reg_shape,
+                                             pose_anchor_weight=pose_anchor_weight, device=device)
+        run_stage(optimiser, reg_pose, steps_pose_only, reg_base_learning_rate,
+                  learning_rate_multiplier={name: pose_learning_rate_boost for name in reg_pose}, tag=f"{frame} pose")
+        run_stage(optimiser, reg_pose + reg_deformation + reg_shape, steps_all, reg_base_learning_rate, tag=f"{frame} all")
         report[frame] = evaluate(optimiser)
         optimiser.update_handler()
         save_frame(out_folder, frame, handler)
@@ -110,11 +105,12 @@ def fit_animation(animation, tracked_points, normalisation, out_folder, start_ha
     np.savez(os.path.join(out_folder, "samples.npz"), face_idx=tracked_points.face_idx, bary=tracked_points.coordinates)
     
     metadata = {
-        "script": "run_me.py", "anime": os.path.abspath(ANIMATION_PATH),
-        "seed": SEED,
+        "anime": os.path.abspath(animation_path),
+        "seed": seed,
         "norm_translation": np.asarray(normalisation[0]).tolist(), "norm_scale": float(normalisation[1]),
-        "frames": [0] + frames, "shape_free": shape_free,
-        "pose_anchor_weight": pose_anchor_weight, "volume": "nyana"
+        "frames": [0] + frames,
+        "shape_free": shape_free,
+        "pose_anchor_weight": pose_anchor_weight
     }
 
     json.dump(metadata, open(os.path.join(out_folder, "run_meta.json"), "w"), indent=2)
@@ -122,37 +118,110 @@ def fit_animation(animation, tracked_points, normalisation, out_folder, start_ha
               open(os.path.join(out_folder, "report.json"), "w"), indent=2)
     print(f"done -> {out_folder}  ({time.time() - start_time:.0f}s)")
 
+
 def set_seeds(s=42):
     np.random.seed(s)
     torch.manual_seed(s)
     random.seed(s)
 
 
-def main(argv=None):
+def run_experiment(animation_path, checkpoint_folder, output_folder, use_average_shape=True, use_norm_and_reg=True, pose_anchor_weight=10.0,
+                   seal_voxels=3, steps_frame_0=1000, steps_pose_only=200, steps_all=500, pose_learning_rate_boost=5.0, frame_step=1,
+                   reg_handler_keys=None, reg_pose=None, reg_deformation=None, reg_shape=None,
+                   reg_base_learning_rate=None, seed=42, device="cpu"):
+    """
+    Performs a full run of our temporal consistency method for a set of parameters
+    
+    """
 
-    set_seeds(SEED)
+    set_seeds(seed)
 
-    anime_file = read_anime(ANIMATION_PATH)
-    tracked_points = sample_tracked_points(anime_file.frame(0), anime_file.faces, device = DEVICE, seed = SEED)
+    anime_file = read_anime(animation_path)
+    tracked_points = sample_tracked_points(anime_file.frame(0), anime_file.faces, device=device, seed=seed)
     first_points = tracked_points.points(anime_file.frame(0), anime_file.faces)
     norm_center = normalisation_from(first_points)
-    primitive_translated_to_input = get_predictions(load_model(CHECKPOINT_FOLDER, DEVICE), first_points, DEVICE)
+    primitive_translated_to_input = get_predictions(load_model(checkpoint_folder, device), first_points, device)
 
 
-    #now run with avg
-    free_average_output_directory = os.path.join(OUT_FOLDER, "shape_free")
-    #get averages
-    fit_animation(anime_file, tracked_points, norm_center, free_average_output_directory, primitive_translated_to_input, shape_free=True)
+    # Define long dict of args used for all fit_animation calls
+    fit_animation_kwargs = dict(
+        seal_voxels=seal_voxels,
+        steps_frame_0=steps_frame_0,
+        steps_pose_only=steps_pose_only,
+        steps_all=steps_all,
+        pose_learning_rate_boost=pose_learning_rate_boost,
+        frame_step=frame_step,
+        seed=seed,
+        device=device,
+        reg_handler_keys=reg_handler_keys,
+        reg_pose=reg_pose,
+        reg_deformation=reg_deformation,
+        reg_shape=reg_shape,
+        reg_base_learning_rate=reg_base_learning_rate
+    )
 
-    set_seeds(SEED)
+    if use_average_shape:
 
-    start = PredictionHandler.from_npz(os.path.join(free_average_output_directory, "frame_0000.npz"))
-    #run with averaged shapes
-    averaged = average_shape(free_average_output_directory)
-    fit_animation(anime_file, tracked_points, norm_center, OUT_FOLDER, start, shape_free=False,
-                      averaged_shape=averaged, pose_anchor_weight=POSE_ANCHOR_WEIGHT)
+        #now run with avg
+        free_average_output_directory = os.path.join(output_folder, "shape_free")
 
-    evaluate_run(OUT_FOLDER, device=DEVICE, seal_voxels=SEAL_VOXELS)
+        #get averages
+        fit_animation(anime_file, animation_path, tracked_points, norm_center, free_average_output_directory, primitive_translated_to_input, shape_free=True, pose_anchor_weight=0.0, **fit_animation_kwargs)
+
+        torch._dynamo.reset() # Makes second pass run in a second process
+
+        set_seeds(seed)
+
+        start = PredictionHandler.from_npz(os.path.join(free_average_output_directory, "frame_0000.npz"))
+
+        #run with averaged shapes
+        averaged = average_shape(free_average_output_directory)
+
+        fit_animation(anime_file, animation_path, tracked_points, norm_center, output_folder, start, shape_free=False, pose_anchor_weight=pose_anchor_weight, averaged_shape=averaged, **fit_animation_kwargs)
+    
+    else:
+
+        fit_animation(anime_file, animation_path, tracked_points, norm_center, output_folder, primitive_translated_to_input, shape_free=False, pose_anchor_weight=pose_anchor_weight, **fit_animation_kwargs)
+
+
+    # Evaluate this run & output
+    results = evaluate_run(output_folder, device=device, seal_voxels=seal_voxels)
+
+    return results
+
+
 
 if __name__ == "__main__":
-    main()
+
+
+    # --- settings ---------------------------------------------------------------
+    ANIMATION_PATH = "data/DT4D/animals/duck_fly/duck_fly.anime"
+    OUTPUT_FOLDER = "results/duck_fly"
+    CHECKPOINT_FOLDER = "checkpoints/superflex"   # SuperFlex's ckpt.pt + config.yaml
+    DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
+    
+    USE_AVERAGE_SHAPE = True          # Nyana's average shape (pass 1 + average); False = frame 0's shape
+    USE_NORM_AND_REG = True
+    POSE_ANCHOR_WEIGHT = 10.0
+    STEPS_FRAME_0 = 1000          # refinement steps on frame 0
+    STEPS_POSE_ONLY = 200         # pose-only steps on each later frame
+    STEPS_ALL = 500               # then steps on everything that is not fixed, on each later frame
+    POSE_LEARNING_RATE_BOOST = 5.0  # learning-rate multiplier for the pose-only steps
+    SEAL_VOXELS = 3               # voxels used to close gaps in the mesh before filling
+    FRAME_STEP = 1                # fit every frame
+    SEED = 0
+
+
+    REG_HANDLER_KEYS = ["assign_matrix", "scale", "rotation", "translation", "exponents", "exist", "tapering", "bending"]             
+    REG_POSE = ("translation", "raw_rotation")
+    REG_DEFORMATION = ("raw_tapering", "raw_bending")
+    REG_SHAPE = ("raw_scale", "raw_exponents")
+    REG_BASE_LEARNING_RATE = {"raw_scale": 2e-2, "raw_exponents": 1e-2, "raw_tapering": 7e-3, "raw_bending": 6e-3}
+
+
+    # Perform a full run with these parameters
+    run_experiment(ANIMATION_PATH, CHECKPOINT_FOLDER, OUTPUT_FOLDER, use_average_shape=USE_AVERAGE_SHAPE, use_norm_and_reg=USE_NORM_AND_REG,
+                   pose_anchor_weight=POSE_ANCHOR_WEIGHT, seal_voxels=SEAL_VOXELS, steps_frame_0=STEPS_FRAME_0, steps_pose_only=STEPS_POSE_ONLY,
+                   steps_all=STEPS_ALL, pose_learning_rate_boost=POSE_LEARNING_RATE_BOOST, frame_step=FRAME_STEP, reg_handler_keys=REG_HANDLER_KEYS,
+                   reg_pose=REG_POSE, reg_deformation=REG_DEFORMATION, reg_shape=REG_SHAPE, reg_base_learning_rate=REG_BASE_LEARNING_RATE,
+                   seed=SEED, device=DEVICE)
