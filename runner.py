@@ -40,7 +40,7 @@ def save_frame(out_folder, frame, handler):
 def fit_animation(animation, animation_path, tracked_points, normalisation, out_folder, start_handler, shape_free,
                   pose_anchor_weight, seal_voxels, steps_frame_0, steps_pose_only, steps_all, pose_learning_rate_boost,
                   frame_step, reg_handler_keys, reg_pose, reg_deformation, reg_shape, reg_base_learning_rate,
-                  averaged_shape=None, device="cpu", seed=42):
+                  averaged_shape=None, on_frame=None, device="cpu", seed=42):
     
     os.makedirs(out_folder, exist_ok=True)
     faces, start_time = animation.faces, time.time()
@@ -72,6 +72,11 @@ def fit_animation(animation, animation_path, tracked_points, normalisation, out_
         "raw_exponents": optimiser.raw_exponents.detach().clone()
     }
 
+    # If per-frame hook to mutate handler, labels and frame_0_shape (for splitting)
+    if on_frame is not None:
+        on_frame(0, optimiser, handler, labels, None if shape_free else frame_0_shape,
+                 surface_points, None, points, in_out)
+
     save_frame(out_folder, 0, handler)
     np.save(os.path.join(out_folder, "labels.npy"), labels)
     print(f"frame 0: iou {report[0]['iou']:.3f}, {int((np.asarray(handler.exist[0]) > 0.5).sum())} primitives")
@@ -97,6 +102,12 @@ def fit_animation(animation, animation_path, tracked_points, normalisation, out_
         run_stage(optimiser, reg_pose + reg_deformation + reg_shape, steps_all, reg_base_learning_rate, tag=f"{frame} all")
         report[frame] = evaluate(optimiser)
         optimiser.update_handler()
+
+        # Run handler to change handler, labels & frame_0_shape (for splitting)
+        if on_frame is not None:
+            on_frame(frame, optimiser, handler, labels, None if shape_free else frame_0_shape,
+                     surface_points, previous_points, points, in_out)
+
         save_frame(out_folder, frame, handler)
         print(f"frame {frame}: iou {report[frame]['iou']:.3f}")
         previous_points = surface_points
@@ -128,7 +139,7 @@ def set_seeds(s=42):
 def run_experiment(animation_path, checkpoint_folder, output_folder, use_average_shape=True, use_norm_and_reg=True, pose_anchor_weight=10.0,
                    seal_voxels=3, steps_frame_0=1000, steps_pose_only=200, steps_all=500, pose_learning_rate_boost=5.0, frame_step=1,
                    reg_handler_keys=None, reg_pose=None, reg_deformation=None, reg_shape=None,
-                   reg_base_learning_rate=None, seed=42, device="cpu"):
+                   reg_base_learning_rate=None, on_frame=None, seed=42, device="cpu"):
     """
     Performs a full run of our temporal consistency method for a set of parameters
     
@@ -177,11 +188,11 @@ def run_experiment(animation_path, checkpoint_folder, output_folder, use_average
         #run with averaged shapes
         averaged = average_shape(free_average_output_directory)
 
-        fit_animation(anime_file, animation_path, tracked_points, norm_center, output_folder, start, shape_free=False, pose_anchor_weight=pose_anchor_weight, averaged_shape=averaged, **fit_animation_kwargs)
+        fit_animation(anime_file, animation_path, tracked_points, norm_center, output_folder, start, shape_free=False, pose_anchor_weight=pose_anchor_weight, averaged_shape=averaged, on_frame=on_frame, **fit_animation_kwargs)
     
     else:
 
-        fit_animation(anime_file, animation_path, tracked_points, norm_center, output_folder, primitive_translated_to_input, shape_free=False, pose_anchor_weight=pose_anchor_weight, **fit_animation_kwargs)
+        fit_animation(anime_file, animation_path, tracked_points, norm_center, output_folder, primitive_translated_to_input, shape_free=False, pose_anchor_weight=pose_anchor_weight, on_frame=on_frame, **fit_animation_kwargs)
 
 
     # Evaluate this run & output

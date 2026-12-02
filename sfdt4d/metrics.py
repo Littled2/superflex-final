@@ -67,6 +67,7 @@ def iou_and_stability(handler, surface_points, volume, occupancy, normalisation,
     owner = torch.as_tensor(labels, dtype=torch.long, device=closest.device)
     return {"iou": float(iou), "label_stability": float((closest == owner).float().mean())}
 
+
 def rotation_jitter(previous, current, previous_points, current_points, labels):
     """
     
@@ -156,6 +157,18 @@ def evaluate_run(run_folder, device="cpu", mesh_resolution=100, true_samples=100
     # Load labels
     labels = np.load(os.path.join(run_folder, "labels.npy"))
 
+    def frame_labels(frame):
+        """
+        Load per-frame labels (if they were saved for this run), otherwise return basic labels
+
+        """
+
+        path = os.path.join(run_folder, f"labels_{frame:04d}.npy")
+        if os.path.exists(path):
+            return np.load(path)
+        else:
+            return labels
+    
     # Load individual frame files
     paths = sorted(glob(os.path.join(run_folder, "frame_*.npz")))
     frames = [int(os.path.basename(path)[6:-4]) for path in paths]    
@@ -183,8 +196,8 @@ def evaluate_run(run_folder, device="cpu", mesh_resolution=100, true_samples=100
 
         # ompute IoU and Stability scores
         volume, occupancy = inside_outside_points(vertices, faces, seed=300_000 + frame, seal_voxels=seal_voxels)
-        scores.update(iou_and_stability(handler, points, volume, occupancy, normalisation, labels, device))
-
+        scores.update(iou_and_stability(handler, points, volume, occupancy, normalisation, frame_labels(frame), device))
+        
         # Record scores for this frame
         per_frame[frame], handlers[frame], surface_points[frame] = scores, handler, points
 
@@ -193,7 +206,9 @@ def evaluate_run(run_folder, device="cpu", mesh_resolution=100, true_samples=100
 
     # Compute rotation jitter between frames
     for previous, current in zip(frames[:-1], frames[1:]):
-        per_frame[current]["rotation_jitter"] = rotation_jitter(handlers[previous], handlers[current], surface_points[previous], surface_points[current], labels)
+        previous_labels, current_labels = frame_labels(previous), frame_labels(current)
+        same = np.where(previous_labels == current_labels, current_labels, -1)
+        per_frame[current]["rotation_jitter"] = rotation_jitter(handlers[previous], handlers[current], surface_points[previous], surface_points[current], same)
 
     # Output results to file
     result = {
