@@ -19,14 +19,38 @@ from sfdt4d.dt4d import read_anime, sample_tracked_points, inside_outside_points
 
 
 
-def average_shape(run_folder):
-    """Each primitive's size, roundness and taper, averaged over every frame of a run."""
+def average_shape(run_path):
+    """
+    Compute the average shape of each primative (from the first frame) over every frame
+
+    Specifically averages: size, roundness & taper
+
+    """
+
+    avg_keys = ("scale", "exponents", "tapering")
+
     handlers = []
-    for path in sorted(glob(os.path.join(run_folder, "frame_*.npz"))):
+
+
+    # Get the .npz files from run_folder in order
+    sorted_paths = sorted(glob(os.path.join(run_path, "frame_*.npz")))
+
+    # Load the files
+    for path in sorted_paths:
         handlers.append(PredictionHandler.from_npz(path))
+
     output_dict = {}
-    for key in ("scale", "exponents", "tapering"):
-        output_dict[key] = np.mean([np.asarray(getattr(handler, key)[0]) for handler in handlers], axis=0)
+
+    # Compute & record averages
+    for key in avg_keys:
+
+        to_average = []
+
+        for handler in handlers:
+            to_average.append(np.asarray(getattr(handler, key)[0]))
+
+        output_dict[key] = np.mean(to_average, axis=0)
+
     return output_dict
 
 
