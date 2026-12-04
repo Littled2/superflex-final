@@ -16,7 +16,7 @@ sfdt4d/
 runner.py          # Runs our method (start here)
 superflex/         # Original SuperFlex code
 ```
-For splitting, go to the feature/splitting branch and run split.py
+For splitting, go to the feature/splitting branch and run split-runner.py
 
 ## Setup
 
