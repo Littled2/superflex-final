@@ -76,6 +76,8 @@ The experiments are:
  - m_avg_reg
 
 ## Outputs
+Below you'll find an example of what a normal run writes to the results or outputs folder you defined in the runner.
+
 
 ```
 results/duck_fly/
@@ -89,6 +91,6 @@ results/duck_fly/
 ```
 
 ## Results
-We used 14 anime files, spread a bit across different types of movement and base shape. We ran an array of different versions of our method on them, and measured the performance. To view the results, many of which are html files, it would be easiest to clone the repo locally and view the html files.
+We used 14 anime files, covering different types of movement and base shape. We ran an array of different versions of our method on them, and measured the performance. To view the results, many of which are html files, it would be easiest to clone the repo locally and view the html files.
+Here is an example of some of our tests:
 ![Example runs](results/figures/qualitative/1_categories/fig_categories_ortiz_Flair.png)
-Here is an example of some of our tests.
