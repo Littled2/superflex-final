@@ -62,7 +62,7 @@ In order to run it, set ANIMATION_PATH and OUTPUT_FOLDER at the bottom of split-
 python split-runner.py
 ```
 ## Regulariser Experiments
-This was our experimentation to find the parameters. You can run it the following way:
+This was our experimentation for final method comparison. You can run it the following way:
 
 ```bash
 python regulariser_experiments.py <experiment> <path to .anime> <output folder>
@@ -91,6 +91,6 @@ results/duck_fly/
 ```
 
 ## Results
-We used 14 anime files, covering different types of movement and base shape. We ran an array of different versions of our method on them, and measured the performance. To view the results, many of which are html files, it would be easiest to clone the repo locally and view the html files.
+We used 14 anime files, covering different types of movement and base shape. We ran an array of different versions of our method on them, and measured the performance. To view the results, some of which are html files, it would be easiest to clone the repo locally and view the html files.
 Here is an example of some of our tests:
 ![Example runs](results/figures/qualitative/1_categories/fig_categories_ortiz_Flair.png)
