@@ -14,10 +14,13 @@ sfdt4d/
 ├── consistent.py          # Updated optimisation and Procrustes transfer
 ├── dt4d.py                # Dataset processing: import files, sample points, normalise data
 └── metrics.py             # Evaluation metrics (IoU, Chamfer distance, jitter, etc.)
+results/
+├── data                   # Raw data from testing
+└── figures                # Figures: graphs etc... used for the report
 runner.py                  # Runs our method (start here)
 superflex/                 # Original SuperFlex code
 regulariser_experiments.py # Experiments runner
-split_runner.py            # Split Runner
+split-runner.py            # Split Runner
 ```
 
 ## Setup
