@@ -27,13 +27,14 @@ def average_shape(run_folder):
 
 
     # Get the .npz files from run_folder in order
-    sorted_paths = sorted(glob(os.path.join(run_path, "frame_*.npz")))
+    sorted_paths = sorted(glob(os.path.join(run_folder, "frame_*.npz")))
 
     # Load the files
     for path in sorted_paths:
         handlers.append(PredictionHandler.from_npz(path))
 
     output_dict = {}
+    avg_keys = ("scale", "exponents", "tapering")
 
     # Compute & record averages
     for key in avg_keys:
