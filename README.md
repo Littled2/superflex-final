@@ -29,12 +29,21 @@ bash scripts/download_checkpoints.sh
 ```
 
 Then download [DeformingThings4D](https://github.com/rabbityl/DeformingThings4D) (access must be requested).
+The deforming things 4D dataset is split into animal
+```
+Deforming Things 4D/
+├──├──humanoids (200 animations, 34228 frames)
+   |   ├── swatguy_RunningToTurn  #animation folder [objectID]_[ActionID])
+   |       |--swatguy_RunningToTurn.anime # anime file
+   |       |--screenshots # some of them have screenshots
+   └── animals (1772 animations, 88137 frames)
+```
 
 A GPU is recommended: there is a fair amount of data, and processing on a CPU takes a very long time.
 
 ## Usage
 
-Edit the settings at the top of `runner.py` (data source, output folder, etc.), then run:
+Edit the settings at the top of `runner.py` (data source, output folder, etc. such that the data source is in the form DT4D/animals_humanoids/<name>/<name>.anime), then run:
 
 ```bash
 python runner.py
