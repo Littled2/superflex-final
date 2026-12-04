@@ -6,6 +6,7 @@ The original SuperFlex was designed for static 3D point clouds and can only fit 
 
 Our extension tackles this: we produce primitives once and track them from frame to frame.
 
+
 ## Repository layout
 
 ```
@@ -43,6 +44,7 @@ A GPU is recommended: there is a fair amount of data, and processing on a CPU ta
 
 ## Usage
 
+The SuperFlex model comes pre-trained so there is no training necessary.
 Edit the settings at the top of `runner.py` (data source, output folder, etc. such that the data source is in the form DT4D/animals_humanoids/<name>/<name>.anime), then run:
 
 ```bash
