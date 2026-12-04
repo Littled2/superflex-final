@@ -46,9 +46,9 @@ Deforming Things 4D/
 A GPU is recommended: there is a fair amount of data, and processing on a CPU takes a very long time.
 
 ## Usage
-Here's you run our method:
+Here's how to run our method:
 The SuperFlex model comes pre-trained so there is no training necessary.
-Edit the settings at the top of `runner.py` (data source, output folder, etc. such that the data source is in the form DT4D/animals_humanoids/<name>/<name>.anime), then run:
+Edit the settings at the bottom of `runner.py` (data source, output folder, etc. such that the data source is in the form DT4D/animals_humanoids/<name>/<name>.anime), then run:
 
 ```bash
 python runner.py
@@ -56,8 +56,7 @@ python runner.py
 
 ## Splitting
 Splitting is the full method including procrustes, averaging, and regularization, plus splitting and merging of primitives. 
-
-You can run it by running:
+In order to run it, set ANIMATION_PATH and OUTPUT_FOLDER at the bottom of split-runner.py, then run:
 
 ```bash
 python split-runner.py
