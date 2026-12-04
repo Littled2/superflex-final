@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Section 2.3 method table</title>
+<style>body{font-family:Arial,sans-serif;font-size:10pt;margin:24px;color:#000;background:#fff}
+table{border-collapse:collapse}th,td{border:1px solid #000;padding:3px 6px;text-align:left;vertical-align:top}
+th{background:#f2f2f2}p{margin:0 0 6px}</style></head><body>
+
+<table><tr><th>Method</th><th>Passes</th><th>Size and roundness (later frames)</th><th>Taper</th><th>Bending</th><th>Pose anchor</th></tr>
+<tr><td>Procrustes</td><td>one</td><td>fixed to frame 0's fit</td><td>free</td><td>free</td><td>&mdash;</td></tr>
+<tr><td>+ averaging</td><td>two</td><td>fixed to the first-pass average</td><td>free</td><td>free</td><td>&mdash;</td></tr>
+<tr><td>+ regularisation</td><td>one</td><td>fixed to frame 0's fit</td><td>fixed</td><td>single axis</td><td>10</td></tr>
+<tr><td>Full method</td><td>two</td><td>fixed to the first-pass average</td><td>fixed to the average</td><td>single axis</td><td>10</td></tr>
+</table>
+<p><b>Figure X: Settings of the four methods in the ablation. "Later frames" are all frames after frame 0 in the method's final pass; in two-pass methods, the first pass leaves every parameter free.</b></p>
+
+</body></html>

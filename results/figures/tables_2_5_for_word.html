@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Section 2.5 tables</title>
+<style>body{font-family:Arial,sans-serif;font-size:10pt;margin:24px;color:#000;background:#fff}
+table{border-collapse:collapse}th,td{border:1px solid #000;padding:3px 6px;text-align:left;vertical-align:top}
+th{background:#f2f2f2}p{margin:0 0 6px}</style></head><body>
+
+<table><tr><th>Parameter</th><th>Value</th><th>Selected in</th></tr>
+<tr><td>Size and roundness (later frames)</td><td>fixed to the first-pass average</td><td>stage 1</td></tr>
+<tr><td>Taper (later frames)</td><td>fixed</td><td>stage 2</td></tr>
+<tr><td>Bending (later frames)</td><td>single axis (the primitive's longest axis)</td><td>stage 2</td></tr>
+<tr><td>Pose anchor weight λ<sub>anchor</sub></td><td>10</td><td>stage 3</td></tr>
+</table>
+<p><b>Figure 7: Final Regularisation Parameters, selected on the three tuning animations (Section 3.2).</b></p>
+<p>&nbsp;</p>
+
+<table><tr><th>Parameter</th><th>Value</th><th>Source</th></tr>
+<tr><td>Optimiser</td><td>Adam</td><td>SuperFlex</td></tr>
+<tr><td>Learning rates</td><td>size 2×10<sup>−2</sup>, roundness 10<sup>−2</sup>, taper 7×10<sup>−3</sup>, bending 6×10<sup>−3</sup>, position and rotation 2×10<sup>−3</sup></td><td>SuperFlex</td></tr>
+<tr><td>Steps on frame 0</td><td>1000</td><td>SuperFlex</td></tr>
+<tr><td>Pose-only steps (later frames)</td><td>200</td><td>manual trials</td></tr>
+<tr><td>Steps on all free parameters (later frames)</td><td>500</td><td>manual trials</td></tr>
+<tr><td>Pose learning-rate boost</td><td>5</td><td>manual trials</td></tr>
+<tr><td>Label term weight λ<sub>label</sub></td><td>1</td><td>fixed, not tuned</td></tr>
+</table>
+<p><b>Figure 8: Selected Values for Default Parameters.</b></p>
+
+</body></html>

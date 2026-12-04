@@ -56,33 +56,30 @@ EXPERIMENTS = {
     "e0_b1_initial": single_pass(shape="free", taper="free", bend="free", label_weight=0.0, procrustes=False),
     "e0_b3_current": single_pass(**EDWARD),
     "single_pose10": single_pass({"pose_anchor_weight": 10.0}, **BEST_E2),
-    # E1: size and roundness on pass 2's later frames (fixed to the average = e2_ton_bfull's shape setting)
+    # size and roundness on pass 2's later frames
     "e1_intr_none": averaged(**EDWARD, shape="free"),
     **{f"e1_intr_soft{w}": averaged(**EDWARD, shape="soft", shape_pull=float(w)) for w in (1, 10, 100)},
-    # E2: taper {free, off, fixed} x bending {free, longest axis, off, fixed}
+    # taper {free, off, fixed} x bending {free, longest axis, off, fixed}
     **{f"e2_t{tn}_b{bn}": averaged(taper=t, bend=b)
        for tn, t in (("on", "free"), ("off", "off"), ("frz", "fixed"))
        for bn, b in (("full", "free"), ("single", "longest_axis"), ("off", "off"), ("frz", "fixed"))},
-    # E3: each soft regulariser alone, on top of the best E2 setting (e3_pose10 = the final method)
+    # regulariser settings on top
     "e3_base": averaged(**BEST_E2),
     **{f"e3_pose{w}": averaged({"pose_anchor_weight": float(w)}, **BEST_E2) for w in ("0.1", "1", "10", "30", "100")},
     **{f"e3_dtemp{w}": averaged(**BEST_E2, bend_penalty_previous=float(w)) for w in ("0.1", "1", "10")},
     **{f"e3_dx{w}": averaged(**BEST_E2, bend_penalty_frame_0=float(w)) for w in ("0.1", "1", "10")},
     **{f"e3_l1d{w}": averaged(**BEST_E2, bend_penalty_l1=float(w)) for w in ("0.1", "1", "10")},
-    # Follow-up A (2 Dec): E2's top setting was single-axis bending, so the E3 sweep is repeated on top of it
+    # repeat sweep
     "e3s_base": averaged(**SINGLE_AXIS),
     **{f"e3s_pose{w}": averaged({"pose_anchor_weight": float(w)}, **SINGLE_AXIS) for w in ("0.1", "1", "10", "30", "100")},
     **{f"e3s_dtemp{w}": averaged(**SINGLE_AXIS, bend_penalty_previous=float(w)) for w in ("0.1", "1", "10")},
     **{f"e3s_dx{w}": averaged(**SINGLE_AXIS, bend_penalty_frame_0=float(w)) for w in ("0.1", "1", "10")},
     **{f"e3s_l1d{w}": averaged(**SINGLE_AXIS, bend_penalty_l1=float(w)) for w in ("0.1", "1", "10")},
-    # Follow-up B (2 Dec): more than one soft regulariser helped, so test them together, plus leave-one-out.
-    # c_* on bending free, cs_* on single-axis bending
     **{f"{prefix}_{name}": averaged({"pose_anchor_weight": pose}, **bend, **penalties)
        for prefix, bend in (("c", BEST_E2), ("cs", SINGLE_AXIS))
        for name, pose, penalties in COMBINATIONS},
-    # Evaluation methods (2x2 ablation), all with the tuned settings in FINAL; no re-tuning per method
-    "m_baseline": single_pass(**EDWARD),                                                      # = e0_b3_current
-    "m_avg": averaged(**EDWARD),                                                              # = e2_ton_bfull
+    "m_baseline": single_pass(**EDWARD),
+    "m_avg": averaged(**EDWARD),
     "m_reg": single_pass({"pose_anchor_weight": FINAL["pose_anchor_weight"]}, **FINAL["settings"]),
     "m_avg_reg": averaged({"pose_anchor_weight": FINAL["pose_anchor_weight"]}, **FINAL["settings"]),
 }
@@ -108,10 +105,10 @@ class ExperimentSQOptimization(ConsistentSQOptimization):
                  label_weight=1.0, fix_shape=False, shape=None, pose_anchor_weight=0.0, reg_shape=None, device="cuda"):
         s = self.settings
         self.is_frame_0 = labels is None
-        held = not self.is_frame_0 and fix_shape      # a later frame of a pass that holds the shape
+        held = not self.is_frame_0 and fix_shape
         reference_shape = shape
         if held and s["shape"] != "fixed":
-            shape = None                              # free / soft: start from the previous frame's size
+            shape = None 
         super().__init__(handler, surface_points, volume_points, occupancy, normalisation, labels=labels,
                          label_weight=label_weight if self.is_frame_0 else s["label_weight"],
                          fix_shape=fix_shape, shape=shape, pose_anchor_weight=pose_anchor_weight,
@@ -126,7 +123,7 @@ class ExperimentSQOptimization(ConsistentSQOptimization):
                 frozen.add("raw_tapering")
             if s["bend"] == "fixed":
                 frozen.add("raw_bending")
-        if s["taper"] == "off":                       # never applied, on every frame
+        if s["taper"] == "off":
             self.enable_tapering = False
             frozen.add("raw_tapering")
         if s["bend"] == "off":
@@ -134,12 +131,10 @@ class ExperimentSQOptimization(ConsistentSQOptimization):
             frozen.add("raw_bending")
         self.frozen = frozen
 
-        # soft pull towards frame 0's size and roundness
         self.shape_pull = s["shape_pull"] if held and s["shape"] == "soft" else 0.0
         self.reference_shape = None if not self.shape_pull else {
             key: value.detach().to(device).clone() for key, value in reference_shape.items()}
 
-        # bending on each primitive's longest axis only: gradient mask, applied in run_stage
         self.bend_grad_mask = None
         if held and s["bend"] == "longest_axis":
             channel = torch.as_tensor(self.frame_0["bend_axis"], dtype=torch.long, device=device).view(1, -1)
@@ -149,7 +144,6 @@ class ExperimentSQOptimization(ConsistentSQOptimization):
             mask.scatter_(-1, (4 + 2 * channel).unsqueeze(-1), 1.0)
             self.bend_grad_mask = mask
 
-        # taper/bending penalties: references are this frame's start (the previous frame's fit) and frame 0
         self.bend_penalty_previous = s["bend_penalty_previous"] if held else 0.0
         self.bend_penalty_frame_0 = s["bend_penalty_frame_0"] if held else 0.0
         self.bend_penalty_l1 = s["bend_penalty_l1"] if held else 0.0

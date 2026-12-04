@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Table 2</title>
+<style>body{font-family:Arial,sans-serif;font-size:10pt;margin:24px;color:#000;background:#fff}
+table{border-collapse:collapse}th,td{border:1px solid #000;padding:3px 6px;text-align:left;vertical-align:top}
+th{background:#f2f2f2}p{margin:0 0 6px}</style></head><body>
+<p><b>Table 2: Regularisation selection on the three tuning animations (mean). Each stage starts from the setting selected in the previous one. Italics: outside the fit window (Chamfer distance more than 5% above the best in the stage; for stage 3, the best including the free-bending runs). Bold: best value in each column among the settings within the fit window.</b></p>
+<table><tr><th>Stage</th><th>Setting</th><th>Chamfer ↓</th><th>IoU ↑</th><th>Label stability ↑</th><th>Rotation jitter (°) ↓</th></tr>
+<tr><td>1. Size and roundness (hard vs soft)</td><td>free</td><td><b>0.0119</b></td><td><b>0.848</b></td><td>0.841</td><td>6.82</td></tr>
+<tr><td></td><td>fixed (selected)</td><td>0.0121</td><td>0.838</td><td>0.860</td><td>6.80</td></tr>
+<tr><td></td><td>soft pull, w=1</td><td><b>0.0119</b></td><td>0.844</td><td>0.862</td><td><b>6.34</b></td></tr>
+<tr><td></td><td>soft pull, w=10</td><td>0.0120</td><td>0.840</td><td>0.864</td><td>6.68</td></tr>
+<tr><td></td><td>soft pull, w=100</td><td>0.0120</td><td>0.837</td><td><b>0.866</b></td><td>6.69</td></tr>
+<tr><td>2. Taper and bending (hard)</td><td>taper free, bending free</td><td><b>0.0121</b></td><td><b>0.838</b></td><td>0.860</td><td>6.80</td></tr>
+<tr><td></td><td>taper fixed, bending free</td><td>0.0122</td><td>0.834</td><td>0.866</td><td>6.98</td></tr>
+<tr><td></td><td>taper fixed, single-axis bending (selected)</td><td>0.0126</td><td>0.822</td><td><b>0.888</b></td><td><b>6.60</b></td></tr>
+<tr><td></td><td><i>taper fixed, bending fixed</i></td><td><i>0.0130</i></td><td><i>0.813</i></td><td><i>0.896</i></td><td><i>6.36</i></td></tr>
+<tr><td></td><td><i>taper fixed, bending off</i></td><td><i>0.0149</i></td><td><i>0.734</i></td><td><i>0.838</i></td><td><i>8.21</i></td></tr>
+<tr><td>3. Regularisers (soft)</td><td>none</td><td><b>0.0126</b></td><td><b>0.822</b></td><td>0.888</td><td>6.60</td></tr>
+<tr><td></td><td>pose anchor 10 (selected)</td><td>0.0127</td><td>0.818</td><td>0.898</td><td><b>0.36</b></td></tr>
+<tr><td></td><td><i>pose anchor 100</i></td><td><i>0.0129</i></td><td><i>0.814</i></td><td><i>0.907</i></td><td><i>0.06</i></td></tr>
+<tr><td></td><td>bend pull to frame 0, 1</td><td>0.0127</td><td><b>0.822</b></td><td>0.889</td><td>6.24</td></tr>
+<tr><td></td><td>bend pull to previous, 10</td><td>0.0127</td><td>0.820</td><td>0.885</td><td>6.25</td></tr>
+<tr><td></td><td>L1 on bending, 1</td><td>0.0128</td><td>0.816</td><td>0.891</td><td>6.47</td></tr>
+<tr><td></td><td>pose anchor 10 + bend pull 1</td><td>0.0128</td><td>0.816</td><td><b>0.904</b></td><td><b>0.36</b></td></tr>
+</table></body></html>
