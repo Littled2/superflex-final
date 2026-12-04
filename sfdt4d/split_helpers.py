@@ -3,7 +3,7 @@ from scipy import sparse
 from scipy.sparse.linalg import eigsh, ArpackNoConvergence
 from scipy.spatial import cKDTree
 import torch
-from consistent import kabsch
+from .consistent import kabsch
 
 
 

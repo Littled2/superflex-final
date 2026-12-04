@@ -4,7 +4,7 @@ import os
 from sfdt4d.consistent import ConsistentSQOptimization, single_handler, run_stage
 import torch
 
-from split_helpers import exists_of, point_errors, TrackedObject, find_seam, moving_together, init_child, init_merged, copy_slot, SHAPE_NAMES, MERGE_RATIO, SLOT_KEYS, FRAMES_TO_WAIT, SPLIT_RATIO
+from .split_helpers import exists_of, point_errors, TrackedObject, find_seam, moving_together, init_child, init_merged, copy_slot, SHAPE_NAMES, MERGE_RATIO, SLOT_KEYS, FRAMES_TO_WAIT, SPLIT_RATIO
 
 
 
