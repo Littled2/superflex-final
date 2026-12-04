@@ -63,3 +63,8 @@ results/duck_fly/
 ├── report.json
 └── metrics.json
 ```
+
+## Results
+We used 14 anime files, spread a bit across different types of movement and base shape. We ran an array of different versions of our method on them, and measured the performance. To view the results, many of which are html files, it would be easiest to clone the repo locally and view the html files.
+![Example runs](results/figures/qualitative/1_categories/fig_categories_ortiz_Flair.png)
+Here is an example of some of our tests.
