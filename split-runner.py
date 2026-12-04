@@ -27,7 +27,7 @@ if __name__ == "__main__":
     REG_SHAPE = ("raw_scale", "raw_exponents")
     REG_BASE_LEARNING_RATE = {"raw_scale": 2e-2, "raw_exponents": 1e-2, "raw_tapering": 7e-3, "raw_bending": 6e-3}
 
-    tracker = SplitMergeTracker(OUTPUT_FOLDER, REG_HANDLER_KEYS, REG_POSE, REG_DEFORMATION, REG_SHAPE,
+    split_merge_tracker = SplitMergeTracker(OUTPUT_FOLDER, REG_HANDLER_KEYS, REG_POSE, REG_DEFORMATION, REG_SHAPE,
                                 REG_BASE_LEARNING_RATE, steps_all=STEPS_ALL, pose_anchor_weight=POSE_ANCHOR_WEIGHT)
 
     run_experiment(ANIMATION_PATH, CHECKPOINT_FOLDER, OUTPUT_FOLDER, use_average_shape=USE_AVERAGE_SHAPE,
@@ -35,4 +35,4 @@ if __name__ == "__main__":
                    steps_pose_only=STEPS_POSE_ONLY, steps_all=STEPS_ALL, pose_learning_rate_boost=POSE_LEARNING_RATE_BOOST,
                    frame_step=FRAME_STEP, reg_handler_keys=REG_HANDLER_KEYS, reg_pose=REG_POSE,
                    reg_deformation=REG_DEFORMATION, reg_shape=REG_SHAPE, reg_base_learning_rate=REG_BASE_LEARNING_RATE,
-                   on_frame=tracker, seed=SEED, device=DEVICE)
+                   on_frame=split_merge_tracker, seed=SEED, device=DEVICE)

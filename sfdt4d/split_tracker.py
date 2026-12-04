@@ -212,11 +212,12 @@ class SplitMergeTracker:
         if not shape_free:
             # Fixed shapes stay fixed; only the new halves fit their shape
             # For second pass optimization
-            keep = [s for s in range(self.n_slots) if s not in new_slots]
+            keep = [s for s in range(self.n_slots) if s not in new_slots] #lock non-splitting slots
             with torch.no_grad():
+                #put in trial model
                 for name in SHAPE_NAMES:
                     getattr(trial, name)[:, keep] = shape[name][:, keep].to(optimiser.device)
-
+            #list which ones can be changed and which ones can't
             mask = torch.zeros(self.n_slots, device=optimiser.device)
             mask[new_slots] = 1.0
 
@@ -224,9 +225,12 @@ class SplitMergeTracker:
                 if name in self.frozen_names:
                     view = mask.view(1, -1, *([1] * (parameter.dim() - 2)))
                     parameter.register_hook(lambda grad, view=view: grad * view)
-                    
+
+        #do trial           
         run_stage(trial, self.trainable, self.steps_all, self.reg_base_learning_rate, tag=f"{frame} trial")
+        #store results
         trial.update_handler()
+        #error 
         trial_errors = point_errors(trial, trial_labels)
 
 
