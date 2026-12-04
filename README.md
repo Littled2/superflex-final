@@ -17,8 +17,8 @@ sfdt4d/
 runner.py                  # Runs our method (start here)
 superflex/                 # Original SuperFlex code
 regulariser_experiments.py # Experiments runner
+split_runner.py            # Split Runner
 ```
-For splitting, go to the feature/splitting branch and run split-runner.py
 
 ## Setup
 
