@@ -1,42 +1,7 @@
-"""Regularisation experiments, kept separate from the final method.
-
-Runs the experiment grid from the evelyne-regularisation branch (E0-E4, plus the averaged-shape
-runs) through runner.run_experiment. Nothing in runner.py or sfdt4d/ is changed: before calling
-run_experiment, this file swaps three of runner's names for experiment versions:
-
-    runner.ConsistentSQOptimization  -> ExperimentSQOptimization (the options below)
-    runner.run_stage                 -> run_stage, the same loop plus the "longest axis" bending mask
-    runner.transfer_by_procrustes    -> a no-op, only for the warm-start baseline (procrustes=False)
-
-With the default SETTINGS the experiment optimiser behaves exactly like ConsistentSQOptimization.
-
-Usage (from the repo root):
-    python regulariser_experiments.py --list
-    python regulariser_experiments.py pass1 <animation.anime> <pass-1 folder> --start prediction.npz
-    python regulariser_experiments.py <experiment> <animation.anime> <output folder> --start prediction.npz [--pass1 <pass-1 folder>]
-
---start loads a saved frame-0 network prediction instead of calling the network, so every
-experiment on an animation starts from identical primitives. Without it, the prediction used is
-saved as start_prediction.npz in the output folder.
---pass1: averaged experiments then run pass 2 only, from that shared pass 1 (pass 1 is the same for
-every averaged experiment from the same start, so it is fitted once per animation).
-
-Settings (what each experiment can change)
-  shape          "fixed" | "soft" | "free"   size and roundness on later frames
-  shape_pull     weight of the soft pull towards frame 0's size and roundness (shape="soft")
-  taper          "fixed" | "free" | "off"    taper on later frames ("off" = never applied, frame 0 too)
-  bend           "free" | "longest_axis" | "fixed" | "off"
-  label_weight   weight of the label loss (0 = off)
-  procrustes     move each primitive with its own points before fitting a frame
-  bend_penalty_previous / bend_penalty_frame_0 / bend_penalty_l1
-                 keep taper and bending near the previous frame's / frame 0's (squared),
-                 or penalise the change from the previous frame (L1)
-"Later frames" means the frames where runner holds the shape fixed: every frame after frame 0
-in a single-pass run, and pass 2 of an averaged-shape run. Pass 1 of an averaged-shape run is
-always free, as on evelyne-regularisation.
-
-Not included: the independent per-frame baseline (it has no primitive correspondence, so it
-needs its own fitting loop and evaluator) and Edward's unsealed inside/outside points.
+"""
+Finding the best regularisation parameters in both soft and hard regularisation using the tuning set.
+The set of three animation files listed in the report.
+Applying this to the test yielded our results.
 """
 import argparse
 import json
@@ -49,7 +14,7 @@ import runner
 from sfdt4d.consistent import ConsistentSQOptimization, PredictionHandler
 from superflex.optimization import SuperQOptimization
 
-# --- the final method's settings (as in runner.py's __main__ block) ---------------------
+# --- copied variables from the runner---------------------
 RUN_DEFAULTS = dict(use_average_shape=True, pose_anchor_weight=10.0, seal_voxels=3, steps_frame_0=1000,
                     steps_pose_only=200, steps_all=500, pose_learning_rate_boost=5.0, frame_step=1, seed=0)
 HANDLER_KEYS = ["assign_matrix", "scale", "rotation", "translation", "exponents", "exist", "tapering", "bending"]
@@ -62,14 +27,6 @@ BASE_LEARNING_RATE = {"raw_scale": 2e-2, "raw_exponents": 1e-2, "raw_tapering": 
 SETTINGS = dict(shape="fixed", shape_pull=10.0, taper="fixed", bend="free", label_weight=1.0, procrustes=True,
                 bend_penalty_previous=0.0, bend_penalty_frame_0=0.0, bend_penalty_l1=0.0)
 
-# --- the experiments ----------------------------------------------------------------------
-# Each entry: changes to RUN_DEFAULTS ("run") and to SETTINGS ("settings").
-# The grid (E1-E3) runs WITH the averaged shape, as the final method does: every experiment's
-# pass 2 starts from the same shared pass 1 (run it once with "pass1", then give --pass1).
-# On these runs "later frames" are pass 2's, so e.g. shape="free" lets size and roundness move
-# away from the average, and taper/bend "off" switch the deformation off in pass 2.
-# Three single-pass controls (shape fixed to frame 0's fit, no averaging): the two baselines and
-# the regularisation without averaging (the "what does averaging add" ablation).
 AVERAGED = {"use_average_shape": True, "pose_anchor_weight": 0.0}
 SINGLE_PASS = {"use_average_shape": False, "pose_anchor_weight": 0.0}
 EDWARD = {"taper": "free", "bend": "free"}          # Edward's method: size and roundness fixed, taper and bending free
@@ -82,8 +39,7 @@ COMBINATIONS = [   # (name, pose anchor weight, bending penalties); leave-one-ou
     ("dx1_dtemp10", 0.0, {"bend_penalty_frame_0": 1.0, "bend_penalty_previous": 10.0}),
     ("pose10_dx1_dtemp10", 10.0, {"bend_penalty_frame_0": 1.0, "bend_penalty_previous": 10.0}),
 ]
-# Tuned regularisation settings, chosen on the 3 tuning animations (REGULARISER_EXPERIMENTS.md, section 11).
-# Used unchanged by m_reg and m_avg_reg.
+
 FINAL = {"pose_anchor_weight": 10.0, "settings": dict(SINGLE_AXIS)}   # chosen 2 Dec: single-axis bending + anchor 10 (= e3s_pose10)
 
 
@@ -140,7 +96,10 @@ def bend_channel_for_longest_axis(scale):
 
 
 class ExperimentSQOptimization(ConsistentSQOptimization):
-    """ConsistentSQOptimization with the experiment options. Built by runner.fit_animation."""
+    """
+    Inherits from the optimization in runner.py
+    Adds experiment options.
+    """
 
     settings = dict(SETTINGS)
     frame_0 = {}    # frame 0's taper/bending and bending axes, recorded in update_handler
@@ -199,8 +158,10 @@ class ExperimentSQOptimization(ConsistentSQOptimization):
 
     # ---------------------------------------------------------------- losses ---
     def compute_losses(self, forward_output):
-        # the same terms in the same order as on evelyne-regularisation:
-        # SuperFlex, pose anchor, taper/bending penalties, label, soft shape pull
+        """
+        computes the losses
+        pose anchor, taper/bending penalties, label, soft shape pull
+        """
         loss, logs = SuperQOptimization.compute_losses(self, forward_output)
         if self.pose_anchor_weight > 0:
             distance = (((self.translation - self.start_translation) ** 2).sum(-1)
@@ -237,8 +198,9 @@ class ExperimentSQOptimization(ConsistentSQOptimization):
         return loss, logs
 
     def deformation(self):
-        """Taper (-1..1) and bending as curvature fraction x (cos, sin) of the bending angle, so the
-        angle stops mattering as the curvature goes to zero."""
+        """
+        Measures taper and bending
+        """
         curvature = torch.sigmoid(self.raw_bending[..., :3])
         angle = self.raw_bending[..., 3:].view(*self.raw_bending.shape[:-1], 3, 2)
         angle = angle / angle.norm(dim=-1, keepdim=True).clamp(min=1e-8)
@@ -257,6 +219,7 @@ class ExperimentSQOptimization(ConsistentSQOptimization):
 
     # ---------------------------------------------------------------- output ---
     def update_handler(self, *args, **kwargs):
+        """essentially the same as in the main code"""
         result = super().update_handler(*args, **kwargs)
         handler, index = self.pred_handler, self.indices[0]
         exists = self.exist_mask[0].cpu().numpy()
@@ -314,7 +277,7 @@ def run_stage(optimiser, trainable, steps, base_learning_rate, learning_rate_mul
 
 
 def fit_kwargs(run_settings, device):
-    """The keyword arguments runner.run_experiment gives runner.fit_animation."""
+    """same as in the main code"""
     keys = ("seal_voxels", "steps_frame_0", "steps_pose_only", "steps_all", "pose_learning_rate_boost", "frame_step", "seed")
     return dict({key: run_settings[key] for key in keys}, device=device, reg_handler_keys=HANDLER_KEYS, reg_pose=POSE,
                 reg_deformation=DEFORMATION, reg_shape=SHAPE, reg_base_learning_rate=BASE_LEARNING_RATE)
@@ -331,7 +294,7 @@ def setup(animation_path, run_settings, device):
 
 
 def run_pass_1(animation_path, pass_1_folder, start_prediction, run_overrides=None, device=None):
-    """Pass 1 of an averaged-shape run (everything free), shared by every averaged experiment."""
+    """Records the metrics for the first run (essentially the procrustes method)"""
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     run_settings = {**RUN_DEFAULTS, **(run_overrides or {})}
     ExperimentSQOptimization.settings = dict(SETTINGS)
@@ -346,7 +309,9 @@ def run_pass_1(animation_path, pass_1_folder, start_prediction, run_overrides=No
 
 def run(name, animation_path, output_folder, start_prediction=None, checkpoint_folder="checkpoints/superflex",
         device=None, run_overrides=None, pass_1_folder=None):
-    """Run one experiment; returns its metrics. Averaged experiments given pass_1_folder only run pass 2."""
+    """
+    Runs an experiment and returns its metrics
+    """
     entry = EXPERIMENTS[name]
     settings = {**SETTINGS, **entry["settings"]}
     run_settings = {**RUN_DEFAULTS, **entry["run"], **(run_overrides or {})}
