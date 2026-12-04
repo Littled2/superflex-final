@@ -51,6 +51,15 @@ Edit the settings at the top of `runner.py` (data source, output folder, etc. su
 python runner.py
 ```
 
+## Splitting
+Splitting is the full method including procrustes, averaging, and regularization, plus splitting and merging of primitives. 
+
+You can run it by running:
+
+```bash
+python split-runner.py
+```
+
 ## Outputs
 
 ```
