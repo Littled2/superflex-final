@@ -10,7 +10,7 @@ from split_helpers import exists_of, point_errors, TrackedObject, find_seam, mov
 
 class SplitMergeTracker:
     """
-    
+    Handles all splitting and merging logic and can be used as a callback function for run_experiment()
 
     """
 
@@ -43,7 +43,7 @@ class SplitMergeTracker:
         # Map of slots to objects for all alive objects
         self.slot_objects[frame] = {obj.slot: obj.id for obj in self.objects.values() if obj.alive}
 
-        # Assign correct colours to primatives
+        # Assign correct colours to primitives
         self.colour_slots(handler)
 
         # Save labels every frame
@@ -54,7 +54,7 @@ class SplitMergeTracker:
 
     def start(self, optimiser, handler, labels, surface_points):
         """
-        Set initial state based on first frame & builds a TrackedObject per primative (in frame 0)
+        Set initial state based on first frame & builds a TrackedObject per primitive (in frame 0)
 
         """
 
@@ -70,10 +70,10 @@ class SplitMergeTracker:
         # Initialise the next ID index
         self.next_id = self.n_slots
 
-        # Compute errors per primative
+        # Compute errors per primitive
         errors = point_errors(optimiser, labels)
 
-        # For each primative, create tracked object
+        # For each primitive, create tracked object
         for slot in np.flatnonzero(exists_of(handler)):
             slot = int(slot)
             own = np.flatnonzero(labels == slot)
@@ -131,7 +131,7 @@ class SplitMergeTracker:
 
         # Run a trial to test the split(s) / merge(s)
 
-        # Setup the trial handler, labels and free primative slots
+        # Setup the trial handler, labels and free primitive slots
         trial_handler = single_handler(handler, 0, surface_points, f"frame_{frame}", self.reg_handler_keys)
         trial_labels = labels.copy()
         free_slots = [int(s) for s in np.flatnonzero(~exists_of(handler))]
@@ -151,15 +151,15 @@ class SplitMergeTracker:
             # Compute the two halves
             halves = (obj.points[side], obj.points[~side])
 
-            # Assign slots for the two new primatives
+            # Assign slots for the two new primitives
             slots = (free_slots.pop(0), free_slots.pop(0))
 
-            # Create a child primative for each half
+            # Create a child primitive for each half
             for slot, half in zip(slots, halves):
                 init_child(trial_handler, obj.slot, slot, surface_points[half], norm_scale)
                 trial_labels[half] = slot
 
-            # Disable the parent primative
+            # Disable the parent primitive
             trial_handler.exist[0, obj.slot] = 0.0
 
             # Increment new_slots counter
@@ -182,10 +182,10 @@ class SplitMergeTracker:
             # Select free slot
             slot = free_slots.pop(0)
 
-            # Create merged primative from parents
+            # Create merged primitive from parents
             init_merged(trial_handler, slot, parent, surface_points)
 
-            # Disable each child primative
+            # Disable each child primitive
             for c in parent.children:
                 trial_handler.exist[0, objects[c].slot] = 0.0
 
