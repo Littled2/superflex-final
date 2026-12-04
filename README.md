@@ -36,11 +36,11 @@ Then download [DeformingThings4D](https://github.com/rabbityl/DeformingThings4D)
 The deforming things 4D dataset is split into animals and humanoids. Each has a set of animation folders containing anime files.
 ```
 Deforming Things 4D/
-├──├──humanoids (200 animations, 34228 frames)
-   |   ├── swatguy_RunningToTurn  #animation folder [objectID]_[ActionID])
-   |       |--swatguy_RunningToTurn.anime # anime file
-   |       |--screenshots # some of them have screenshots
-   └── animals (1772 animations, 88137 frames)
+├──humanoids (200 animations, 34228 frames)
+|   ├── swatguy_RunningToTurn  #animation folder [objectID]_[ActionID])
+|       |--swatguy_RunningToTurn.anime # anime file
+|       |--screenshots # some of them have screenshots
+└── animals (1772 animations, 88137 frames)
 ```
 
 A GPU is recommended: there is a fair amount of data, and processing on a CPU takes a very long time.
@@ -69,10 +69,12 @@ python regulariser_experiments.py <experiment> <path to .anime> <output folder>
 ```
 
 The experiments are: 
-m_baseline: Procrustes
-m_avg: + averaging
-m_reg: + regularisation
-m_avg_reg
+
+ - m_baseline: Procrustes
+ - m_avg: + averaging
+ - m_reg: + regularisation
+ - m_avg_reg
+
 ## Outputs
 
 ```
