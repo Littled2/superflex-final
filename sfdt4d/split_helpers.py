@@ -149,13 +149,13 @@ def find_seam(obj, current):
     except ArpackNoConvergence: # In case the solver library fails to converge
         return None
 
-    # Compute the Fielder vector using the smallest Eigenvector and de-normalise usign the degree
+    # Compute the Fielder vector using the smallest of the two largest Eigenvector and de-normalise usign the degree
     fiedler_vector = vectors[:, np.argmin(values)] / np.sqrt(degree)
 
     # Soft the pounts & get each's rank
     order = np.argsort(fiedler_vector)
     rank = np.empty(n_points, dtype=np.int64)
-    rank[order] = np.arange(n)
+    rank[order] = np.arange(n_points)
 
     # Replace each edge as its rank
     low, high = np.minimum(rank[i], rank[j]), np.maximum(rank[i], rank[j])
