@@ -1,0 +1,85 @@
+Animation,Method,Category,Chamfer,IoU,F-score,Primitives,Label stability,Rotation jitter (°),Position jitter (%),Bending jitter
+cetaceaUW_act1,SuperFlex (per frame),Simple,0.0090,0.720,0.688,6.8,0.851,3.37,0.63,0.54 †
+cetaceaUW_act1,Procrustes,Simple,0.0082,0.848,0.748,6.0,0.873,5.03,0.79,2.50
+cetaceaUW_act1,+ averaging,Simple,0.0072,0.858,0.804,6.0,0.687,4.67,0.77,2.16
+cetaceaUW_act1,+ regularisation,Simple,0.0082,0.836,0.745,6.0,0.905,0.31,0.59,0.71
+cetaceaUW_act1,Full method,Simple,0.0073,0.848,0.797,6.0,0.709,0.34,0.53,0.61
+cetaceaUW_act1,Full method + splitting,Simple,0.0071,0.849,0.807,6.2,0.684,0.35,0.54,0.71
+deerSPL_Idle4,SuperFlex (per frame),Simple,0.0171,0.694,0.420,8.4,0.479,6.15,0.94,0.61 †
+deerSPL_Idle4,Procrustes,Simple,0.0101,0.852,0.663,10.0,0.883,5.36,0.49,3.80
+deerSPL_Idle4,+ averaging,Simple,0.0095,0.875,0.737,10.0,0.829,4.44,0.47,2.27
+deerSPL_Idle4,+ regularisation,Simple,0.0105,0.839,0.632,10.0,0.927,0.20,0.39,1.78
+deerSPL_Idle4,Full method,Simple,0.0105,0.850,0.665,10.0,0.912,0.24,0.39,0.76
+deerSPL_Idle4,Full method + splitting,Simple,0.0105,0.850,0.665,10.0,0.912,0.24,0.39,0.76
+foxZED_eat1,SuperFlex (per frame),Simple,0.0196,0.661,0.366,6.5,0.492,3.46,2.62,0.54 †
+foxZED_eat1,Procrustes,Simple,0.0157,0.792,0.504,7.0,0.839,4.67,0.60,2.13
+foxZED_eat1,+ averaging,Simple,0.0143,0.803,0.536,7.0,0.809,3.83,0.55,1.83
+foxZED_eat1,+ regularisation,Simple,0.0168,0.772,0.483,7.0,0.847,0.25,0.50,1.02
+foxZED_eat1,Full method,Simple,0.0149,0.773,0.496,7.0,0.848,0.31,0.45,0.81
+foxZED_eat1,Full method + splitting,Simple,0.0149,0.774,0.498,7.3,0.848,0.31,0.45,0.94
+raccoonVGG_Fall2,SuperFlex (per frame),Simple,0.0217,0.595,0.315,7.7,0.745,6.03,3.19,2.01 †
+raccoonVGG_Fall2,Procrustes,Simple,0.0125,0.851,0.609,6.0,0.925,4.78,0.51,2.12
+raccoonVGG_Fall2,+ averaging,Simple,0.0129,0.860,0.622,6.0,0.899,5.42,0.59,2.13
+raccoonVGG_Fall2,+ regularisation,Simple,0.0127,0.844,0.598,6.0,0.959,0.22,0.41,0.81
+raccoonVGG_Fall2,Full method,Simple,0.0129,0.847,0.605,6.0,0.942,0.27,0.42,0.62
+raccoonVGG_Fall2,Full method + splitting,Simple,0.0129,0.847,0.605,6.0,0.942,0.27,0.42,0.62
+bear84Q_RunforwardRM,SuperFlex (per frame),Translation,0.0204,0.748,0.319,6.3,0.716,8.22,2.91,0.80 †
+bear84Q_RunforwardRM,Procrustes,Translation,0.0147,0.843,0.501,5.0,0.824,9.82,1.90,2.49
+bear84Q_RunforwardRM,+ averaging,Translation,0.0138,0.861,0.547,5.0,0.873,6.01,0.82,2.43
+bear84Q_RunforwardRM,+ regularisation,Translation,0.0159,0.808,0.463,5.0,0.905,0.29,0.67,1.09
+bear84Q_RunforwardRM,Full method,Translation,0.0148,0.838,0.512,5.0,0.893,0.26,0.64,0.97
+bear84Q_RunforwardRM,Full method + splitting,Translation,0.0135,0.872,0.543,6.4,0.884,0.19,0.66,1.40
+foxWDFS_Swim17,SuperFlex (per frame),Translation,0.0135,0.647,0.494,7.8,0.269,6.10,3.21,1.36 †
+foxWDFS_Swim17,Procrustes,Translation,0.0102,0.785,0.664,9.0,0.869,12.93,1.23,5.93
+foxWDFS_Swim17,+ averaging,Translation,0.0087,0.815,0.708,9.0,0.792,10.00,1.26,3.72
+foxWDFS_Swim17,+ regularisation,Translation,0.0111,0.745,0.588,9.0,0.901,0.40,0.90,2.76
+foxWDFS_Swim17,Full method,Translation,0.0101,0.771,0.620,9.0,0.800,0.44,0.93,1.47
+foxWDFS_Swim17,Full method + splitting,Translation,0.0097,0.781,0.642,11.7,0.802,0.36,0.99,5.05
+knight_JumpOver,SuperFlex (per frame),Translation,0.0184,0.565,0.387,8.6,0.276,14.29,6.55,0.84 †
+knight_JumpOver,Procrustes,Translation,0.0129,0.741,0.501,11.0,0.796,11.58,1.32,4.56
+knight_JumpOver,+ averaging,Translation,0.0125,0.748,0.513,11.0,0.784,11.29,1.32,3.92
+knight_JumpOver,+ regularisation,Translation,0.0136,0.708,0.483,11.0,0.818,0.45,1.01,2.44
+knight_JumpOver,Full method,Translation,0.0139,0.703,0.458,11.0,0.837,0.43,1.04,2.02
+knight_JumpOver,Full method + splitting,Translation,0.0130,0.714,0.494,13.6,0.796,0.40,1.17,2.87
+markerman_StandingDodgeRight,SuperFlex (per frame),Translation,0.0151,0.572,0.462,11.0,0.646,6.38,2.49,0.85 †
+markerman_StandingDodgeRight,Procrustes,Translation,0.0102,0.772,0.601,11.0,0.890,9.69,1.00,4.62
+markerman_StandingDodgeRight,+ averaging,Translation,0.0093,0.806,0.648,11.0,0.831,9.22,0.98,4.03
+markerman_StandingDodgeRight,+ regularisation,Translation,0.0104,0.750,0.579,11.0,0.932,0.48,0.82,2.08
+markerman_StandingDodgeRight,Full method,Translation,0.0097,0.783,0.623,11.0,0.897,0.50,0.79,1.82
+markerman_StandingDodgeRight,Full method + splitting,Translation,0.0097,0.783,0.623,11.0,0.897,0.50,0.79,1.82
+raccoonVGG_WalkTwoFeet0,SuperFlex (per frame),Translation,0.0255,0.608,0.277,7.5,0.680,4.64,2.81,0.59 †
+raccoonVGG_WalkTwoFeet0,Procrustes,Translation,0.0154,0.848,0.542,8.0,0.892,7.13,0.88,2.92
+raccoonVGG_WalkTwoFeet0,+ averaging,Translation,0.0137,0.869,0.591,8.0,0.887,5.36,0.83,2.61
+raccoonVGG_WalkTwoFeet0,+ regularisation,Translation,0.0157,0.825,0.522,8.0,0.920,0.41,0.61,0.98
+raccoonVGG_WalkTwoFeet0,Full method,Translation,0.0149,0.853,0.545,8.0,0.924,0.34,0.56,1.00
+raccoonVGG_WalkTwoFeet0,Full method + splitting,Translation,0.0149,0.856,0.552,8.8,0.913,0.32,0.61,1.45
+swatguy_RunningToTurn,SuperFlex (per frame),Translation,0.0158,0.622,0.439,9.3,0.364,9.70,4.44,0.75 †
+swatguy_RunningToTurn,Procrustes,Translation,0.0126,0.782,0.496,9.0,0.815,8.12,0.90,3.09
+swatguy_RunningToTurn,+ averaging,Translation,0.0120,0.805,0.511,9.0,0.806,7.60,0.86,2.98
+swatguy_RunningToTurn,+ regularisation,Translation,0.0132,0.759,0.487,9.0,0.813,0.39,0.75,1.91
+swatguy_RunningToTurn,Full method,Translation,0.0124,0.785,0.486,9.0,0.849,0.36,0.73,1.41
+swatguy_RunningToTurn,Full method + splitting,Translation,0.0119,0.788,0.510,12.0,0.855,0.35,0.82,2.46
+bearPDD_Idlerotate180RRM,SuperFlex (per frame),Rotation,0.0213,0.692,0.331,7.5,0.501,7.59,3.82,0.81 †
+bearPDD_Idlerotate180RRM,Procrustes,Rotation,0.0136,0.815,0.525,6.0,0.930,6.77,0.81,3.41
+bearPDD_Idlerotate180RRM,+ averaging,Rotation,0.0134,0.846,0.521,6.0,0.875,5.16,0.79,1.40
+bearPDD_Idlerotate180RRM,+ regularisation,Rotation,0.0140,0.802,0.498,6.0,0.948,0.23,0.63,1.78
+bearPDD_Idlerotate180RRM,Full method,Rotation,0.0137,0.832,0.506,6.0,0.903,0.32,0.60,0.55
+bearPDD_Idlerotate180RRM,Full method + splitting,Rotation,0.0135,0.845,0.524,9.4,0.875,0.26,0.65,2.44
+ortiz_Flair,SuperFlex (per frame),Rotation,0.0202,0.710,0.361,8.0,0.449,20.37,6.62,1.23 †
+ortiz_Flair,Procrustes,Rotation,0.0131,0.882,0.585,9.0,0.841,9.89,1.09,3.57
+ortiz_Flair,+ averaging,Rotation,0.0126,0.892,0.602,9.0,0.854,10.67,0.96,4.50
+ortiz_Flair,+ regularisation,Rotation,0.0144,0.849,0.532,9.0,0.830,0.31,0.79,1.66
+ortiz_Flair,Full method,Rotation,0.0143,0.854,0.538,9.0,0.862,0.28,0.80,1.77
+ortiz_Flair,Full method + splitting,Rotation,0.0139,0.861,0.545,9.8,0.859,0.25,0.78,2.07
+raccoonVGG_Turn4,SuperFlex (per frame),Rotation,0.0192,0.694,0.375,7.3,0.496,9.75,3.69,2.07 †
+raccoonVGG_Turn4,Procrustes,Rotation,0.0137,0.799,0.527,7.0,0.890,7.03,0.86,3.42
+raccoonVGG_Turn4,+ averaging,Rotation,0.0127,0.860,0.592,7.0,0.865,7.75,0.74,2.81
+raccoonVGG_Turn4,+ regularisation,Rotation,0.0153,0.766,0.443,7.0,0.930,0.24,0.62,1.25
+raccoonVGG_Turn4,Full method,Rotation,0.0147,0.814,0.497,7.0,0.916,0.35,0.62,0.97
+raccoonVGG_Turn4,Full method + splitting,Rotation,0.0147,0.814,0.497,7.0,0.916,0.35,0.62,0.97
+crocodileOPW_bite,SuperFlex (per frame),Splitting,0.0083,0.691,0.756,4.2,0.648,1.60,1.11,0.46 †
+crocodileOPW_bite,Procrustes,Splitting,0.0066,0.769,0.828,3.0,0.890,3.75,0.50,1.65
+crocodileOPW_bite,+ averaging,Splitting,0.0061,0.777,0.845,3.0,0.841,2.64,0.40,1.67
+crocodileOPW_bite,+ regularisation,Splitting,0.0068,0.762,0.816,3.0,0.931,0.44,0.39,0.35
+crocodileOPW_bite,Full method,Splitting,0.0066,0.766,0.824,3.0,0.887,0.52,0.41,0.33
+crocodileOPW_bite,Full method + splitting,Splitting,0.0066,0.766,0.824,3.0,0.887,0.52,0.41,0.33

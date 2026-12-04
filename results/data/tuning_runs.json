@@ -1,0 +1,1539 @@
+{
+ "columns_note": "means over each animation's frames; from ~/results/reg3/<anim>/<exp>/metrics.json",
+ "experiments": {
+  "c_pose10_dx1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013790135539849674,
+    "iou_mean": 0.8330007374286652,
+    "label_stability_mean": 0.8974853515625,
+    "label_stability_worst": 0.86328125,
+    "rotation_jitter_mean": 0.2996095194946826,
+    "f_score_mean": 0.499368530693663
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009663030109342245,
+    "iou_mean": 0.7837402409520643,
+    "label_stability_mean": 0.9154094827586207,
+    "label_stability_worst": 0.870849609375,
+    "rotation_jitter_mean": 0.44068804946797174,
+    "f_score_mean": 0.6323058567160968
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014726440187249385,
+    "iou_mean": 0.8397951900959015,
+    "label_stability_mean": 0.89053955078125,
+    "label_stability_worst": 0.7861328125,
+    "rotation_jitter_mean": 0.25934781285522135,
+    "f_score_mean": 0.5151912903121356
+   }
+  },
+  "e2_tfrz_bfrz": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.014039810143608028,
+    "iou_mean": 0.8253888472914696,
+    "label_stability_mean": 0.88941650390625,
+    "label_stability_worst": 0.83544921875,
+    "rotation_jitter_mean": 4.459931746656525,
+    "f_score_mean": 0.49012623082354806
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009828306318141,
+    "iou_mean": 0.7728993234963253,
+    "label_stability_mean": 0.9156367860991379,
+    "label_stability_worst": 0.8623046875,
+    "rotation_jitter_mean": 8.879224157357635,
+    "f_score_mean": 0.6228811512273327
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015006338822641834,
+    "iou_mean": 0.8398368716239929,
+    "label_stability_mean": 0.88363037109375,
+    "label_stability_worst": 0.78271484375,
+    "rotation_jitter_mean": 5.730393692540909,
+    "f_score_mean": 0.5014518337002372
+   }
+  },
+  "e3s_pose30": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013685415496732096,
+    "iou_mean": 0.8304796233773232,
+    "label_stability_mean": 0.904791259765625,
+    "label_stability_worst": 0.87060546875,
+    "rotation_jitter_mean": 0.15403123116333628,
+    "f_score_mean": 0.5053589883490331
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.00971926730891215,
+    "iou_mean": 0.7791190537913092,
+    "label_stability_mean": 0.9066120016163793,
+    "label_stability_worst": 0.871337890625,
+    "rotation_jitter_mean": 0.21065381652995474,
+    "f_score_mean": 0.6245101107067846
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015011638318618509,
+    "iou_mean": 0.833166828751564,
+    "label_stability_mean": 0.8944091796875,
+    "label_stability_worst": 0.79443359375,
+    "rotation_jitter_mean": 0.09792070403981777,
+    "f_score_mean": 0.5063158893556803
+   }
+  },
+  "e3s_pose0.1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013599598397963925,
+    "iou_mean": 0.8343814015388489,
+    "label_stability_mean": 0.899615478515625,
+    "label_stability_worst": 0.848388671875,
+    "rotation_jitter_mean": 2.8513756256971297,
+    "f_score_mean": 0.5116665291542765
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009511998704204149,
+    "iou_mean": 0.788702198143663,
+    "label_stability_mean": 0.876153353987069,
+    "label_stability_worst": 0.842041015625,
+    "rotation_jitter_mean": 5.56717261840891,
+    "f_score_mean": 0.6346126885101486
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014701076995562992,
+    "iou_mean": 0.8457416474819184,
+    "label_stability_mean": 0.88355712890625,
+    "label_stability_worst": 0.780517578125,
+    "rotation_jitter_mean": 2.898798308059319,
+    "f_score_mean": 0.5159375502742866
+   }
+  },
+  "cs_pose10_dtemp10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013785823664679975,
+    "iou_mean": 0.8305474668741226,
+    "label_stability_mean": 0.897265625,
+    "label_stability_worst": 0.862060546875,
+    "rotation_jitter_mean": 0.3335427544858395,
+    "f_score_mean": 0.5017101233284451
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009714433755886508,
+    "iou_mean": 0.7798276091444081,
+    "label_stability_mean": 0.9090786637931034,
+    "label_stability_worst": 0.87353515625,
+    "rotation_jitter_mean": 0.5234491178562037,
+    "f_score_mean": 0.6260970181944207
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015003303764735267,
+    "iou_mean": 0.8334316819906235,
+    "label_stability_mean": 0.89112548828125,
+    "label_stability_worst": 0.789306640625,
+    "rotation_jitter_mean": 0.2736191468888874,
+    "f_score_mean": 0.5035817772575373
+   }
+  },
+  "c_pose10_dtemp10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.0138047341903702,
+    "iou_mean": 0.8329642951488495,
+    "label_stability_mean": 0.89945068359375,
+    "label_stability_worst": 0.864501953125,
+    "rotation_jitter_mean": 0.3295972652667788,
+    "f_score_mean": 0.49874011804574775
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009705169577594968,
+    "iou_mean": 0.7823236769643324,
+    "label_stability_mean": 0.9099036907327587,
+    "label_stability_worst": 0.873779296875,
+    "rotation_jitter_mean": 0.5176961471652296,
+    "f_score_mean": 0.6301327629298492
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014869770580610083,
+    "iou_mean": 0.8373976171016693,
+    "label_stability_mean": 0.8919189453125,
+    "label_stability_worst": 0.791015625,
+    "rotation_jitter_mean": 0.2639174822607325,
+    "f_score_mean": 0.506344239465679
+   }
+  },
+  "e3s_dtemp10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013684852838487294,
+    "iou_mean": 0.8337147578597068,
+    "label_stability_mean": 0.883489990234375,
+    "label_stability_worst": 0.849853515625,
+    "rotation_jitter_mean": 4.157307120709335,
+    "f_score_mean": 0.5094328043452063
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009574086748121534,
+    "iou_mean": 0.7839032432128643,
+    "label_stability_mean": 0.8907007677801724,
+    "label_stability_worst": 0.83935546875,
+    "rotation_jitter_mean": 8.820059614820606,
+    "f_score_mean": 0.6332839828054158
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014863773077678328,
+    "iou_mean": 0.8424507349729538,
+    "label_stability_mean": 0.88226318359375,
+    "label_stability_worst": 0.781005859375,
+    "rotation_jitter_mean": 5.779340043646527,
+    "f_score_mean": 0.5067410665325867
+   }
+  },
+  "cs_dx1_dtemp10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013655807441384768,
+    "iou_mean": 0.8334891244769096,
+    "label_stability_mean": 0.89022216796875,
+    "label_stability_worst": 0.85009765625,
+    "rotation_jitter_mean": 4.307727142931482,
+    "f_score_mean": 0.5072640557600472
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.00959306462124374,
+    "iou_mean": 0.7846314126047594,
+    "label_stability_mean": 0.8990352235991379,
+    "label_stability_worst": 0.8564453125,
+    "rotation_jitter_mean": 8.802938370610716,
+    "f_score_mean": 0.6334947208896835
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014914118173789983,
+    "iou_mean": 0.841783133149147,
+    "label_stability_mean": 0.8837646484375,
+    "label_stability_worst": 0.780029296875,
+    "rotation_jitter_mean": 5.591262434970041,
+    "f_score_mean": 0.5059080246274161
+   }
+  },
+  "c_pose10_dx1_dtemp10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.01378109642891281,
+    "iou_mean": 0.832219298183918,
+    "label_stability_mean": 0.898974609375,
+    "label_stability_worst": 0.865234375,
+    "rotation_jitter_mean": 0.32720033559492023,
+    "f_score_mean": 0.49978512997993346
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009721070291567992,
+    "iou_mean": 0.780544755787685,
+    "label_stability_mean": 0.9122693292025862,
+    "label_stability_worst": 0.86474609375,
+    "rotation_jitter_mean": 0.5366930883785695,
+    "f_score_mean": 0.6296347312922235
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.0149084168355198,
+    "iou_mean": 0.8362401247024536,
+    "label_stability_mean": 0.8919189453125,
+    "label_stability_worst": 0.7880859375,
+    "rotation_jitter_mean": 0.27081121697947247,
+    "f_score_mean": 0.5077638575821358
+   }
+  },
+  "e1_intr_soft100": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013207252501138928,
+    "iou_mean": 0.8453083112835884,
+    "label_stability_mean": 0.878546142578125,
+    "label_stability_worst": 0.83251953125,
+    "rotation_jitter_mean": 4.53249536528782,
+    "f_score_mean": 0.5279762155266262
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.00922476814241148,
+    "iou_mean": 0.8032736881025906,
+    "label_stability_mean": 0.8339759563577587,
+    "label_stability_worst": 0.778564453125,
+    "rotation_jitter_mean": 9.315402699424824,
+    "f_score_mean": 0.6511230523799191
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.013655604771947213,
+    "iou_mean": 0.8623089134693146,
+    "label_stability_mean": 0.88441162109375,
+    "label_stability_worst": 0.78466796875,
+    "rotation_jitter_mean": 6.216727490812387,
+    "f_score_mean": 0.552353932963826
+   }
+  },
+  "e1_intr_soft10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013305202426857732,
+    "iou_mean": 0.8472407430410385,
+    "label_stability_mean": 0.8778564453125,
+    "label_stability_worst": 0.835693359375,
+    "rotation_jitter_mean": 4.958311342071964,
+    "f_score_mean": 0.5237448260705768
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009220564781513743,
+    "iou_mean": 0.8052972000220726,
+    "label_stability_mean": 0.8342706088362069,
+    "label_stability_worst": 0.7626953125,
+    "rotation_jitter_mean": 9.452850649318998,
+    "f_score_mean": 0.6524188373378749
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.013442685316364524,
+    "iou_mean": 0.8674861252307892,
+    "label_stability_mean": 0.8803466796875,
+    "label_stability_worst": 0.779541015625,
+    "rotation_jitter_mean": 5.633940880177242,
+    "f_score_mean": 0.5608308473175898
+   }
+  },
+  "e3_dx1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013662716863663608,
+    "iou_mean": 0.8370996281504631,
+    "label_stability_mean": 0.8919677734375,
+    "label_stability_worst": 0.853271484375,
+    "rotation_jitter_mean": 4.1761741580013085,
+    "f_score_mean": 0.5071811405763462
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009555970771123176,
+    "iou_mean": 0.7900088778857527,
+    "label_stability_mean": 0.892645474137931,
+    "label_stability_worst": 0.85009765625,
+    "rotation_jitter_mean": 9.441554554377875,
+    "f_score_mean": 0.6373044319722302
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014519382327066638,
+    "iou_mean": 0.8486732482910156,
+    "label_stability_mean": 0.88321533203125,
+    "label_stability_worst": 0.77978515625,
+    "rotation_jitter_mean": 5.188881521522416,
+    "f_score_mean": 0.5194974859697542
+   }
+  },
+  "e3s_dx1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013664314474197909,
+    "iou_mean": 0.8344370231032372,
+    "label_stability_mean": 0.888629150390625,
+    "label_stability_worst": 0.850830078125,
+    "rotation_jitter_mean": 4.418359198863629,
+    "f_score_mean": 0.5074885394178164
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009518776645524545,
+    "iou_mean": 0.7870615597428947,
+    "label_stability_mean": 0.8945649245689655,
+    "label_stability_worst": 0.8515625,
+    "rotation_jitter_mean": 8.748040320016589,
+    "f_score_mean": 0.6383908128189731
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014845108144157185,
+    "iou_mean": 0.8434128016233444,
+    "label_stability_mean": 0.88369140625,
+    "label_stability_worst": 0.78466796875,
+    "rotation_jitter_mean": 5.541649942656722,
+    "f_score_mean": 0.5097547683896396
+   }
+  },
+  "e0_b1_initial": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013881590364607493,
+    "iou_mean": 0.8466318547725677,
+    "label_stability_mean": 0.678857421875,
+    "label_stability_worst": 0.5361328125,
+    "rotation_jitter_mean": 5.656275713537688,
+    "f_score_mean": 0.5208001189498619
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009667396734223042,
+    "iou_mean": 0.805322460059462,
+    "label_stability_mean": 0.6895288927801724,
+    "label_stability_worst": 0.61572265625,
+    "rotation_jitter_mean": 10.291321580953229,
+    "f_score_mean": 0.6313956778387333
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.013380681388587404,
+    "iou_mean": 0.8789051502943039,
+    "label_stability_mean": 0.789990234375,
+    "label_stability_worst": 0.690185546875,
+    "rotation_jitter_mean": 9.353055386490853,
+    "f_score_mean": 0.5527098156087268
+   }
+  },
+  "e3_l1d1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013881088060559817,
+    "iou_mean": 0.8304347589612007,
+    "label_stability_mean": 0.88414306640625,
+    "label_stability_worst": 0.845703125,
+    "rotation_jitter_mean": 4.2627636711566765,
+    "f_score_mean": 0.496678756050439
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009697697412829422,
+    "iou_mean": 0.7784636781133455,
+    "label_stability_mean": 0.9016281654094828,
+    "label_stability_worst": 0.84375,
+    "rotation_jitter_mean": 9.222955451656697,
+    "f_score_mean": 0.6283066117416528
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014988338460445186,
+    "iou_mean": 0.839814230799675,
+    "label_stability_mean": 0.88272705078125,
+    "label_stability_worst": 0.7822265625,
+    "rotation_jitter_mean": 5.642479771650376,
+    "f_score_mean": 0.49878287490446216
+   }
+  },
+  "e3_l1d10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.01409551155096,
+    "iou_mean": 0.825396078824997,
+    "label_stability_mean": 0.8912109375,
+    "label_stability_worst": 0.838134765625,
+    "rotation_jitter_mean": 4.178154803779717,
+    "f_score_mean": 0.4832877110736103
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.00986167048995855,
+    "iou_mean": 0.7709932532803766,
+    "label_stability_mean": 0.9095837823275862,
+    "label_stability_worst": 0.861572265625,
+    "rotation_jitter_mean": 8.600492808183397,
+    "f_score_mean": 0.618968704092252
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014988338460445186,
+    "iou_mean": 0.839814230799675,
+    "label_stability_mean": 0.88272705078125,
+    "label_stability_worst": 0.7822265625,
+    "rotation_jitter_mean": 5.642479771650376,
+    "f_score_mean": 0.49878287490446216
+   }
+  },
+  "e3s_l1d10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.014018581954647594,
+    "iou_mean": 0.8237978160381317,
+    "label_stability_mean": 0.891815185546875,
+    "label_stability_worst": 0.8369140625,
+    "rotation_jitter_mean": 4.364247361031537,
+    "f_score_mean": 0.4907311052474267
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.00985233764448407,
+    "iou_mean": 0.7704456736301554,
+    "label_stability_mean": 0.9081694504310345,
+    "label_stability_worst": 0.84130859375,
+    "rotation_jitter_mean": 8.53123757481396,
+    "f_score_mean": 0.6197902034907815
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015038716276663339,
+    "iou_mean": 0.8387338608503342,
+    "label_stability_mean": 0.88330078125,
+    "label_stability_worst": 0.783935546875,
+    "rotation_jitter_mean": 6.119428534547606,
+    "f_score_mean": 0.4978886558662497
+   }
+  },
+  "e2_toff_bfrz": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.014136049958851224,
+    "iou_mean": 0.8126134589314461,
+    "label_stability_mean": 0.899029541015625,
+    "label_stability_worst": 0.843505859375,
+    "rotation_jitter_mean": 4.26887608698535,
+    "f_score_mean": 0.4914066608880077
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.01003593902651086,
+    "iou_mean": 0.77446691126659,
+    "label_stability_mean": 0.9046841325431034,
+    "label_stability_worst": 0.834228515625,
+    "rotation_jitter_mean": 9.156205027044942,
+    "f_score_mean": 0.6043785467290755
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015142255019273044,
+    "iou_mean": 0.8380112320184707,
+    "label_stability_mean": 0.88824462890625,
+    "label_stability_worst": 0.7861328125,
+    "rotation_jitter_mean": 6.822236882057945,
+    "f_score_mean": 0.4947744065712943
+   }
+  },
+  "e3_pose30": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013626446406091605,
+    "iou_mean": 0.836933609843254,
+    "label_stability_mean": 0.901519775390625,
+    "label_stability_worst": 0.86767578125,
+    "rotation_jitter_mean": 0.12541960433045837,
+    "f_score_mean": 0.5059185583335862
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009310930214227651,
+    "iou_mean": 0.7978786702813774,
+    "label_stability_mean": 0.8385051858836207,
+    "label_stability_worst": 0.794921875,
+    "rotation_jitter_mean": 0.1690731112895471,
+    "f_score_mean": 0.6478127514125609
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014871410640317138,
+    "iou_mean": 0.8456870794296265,
+    "label_stability_mean": 0.8846435546875,
+    "label_stability_worst": 0.781005859375,
+    "rotation_jitter_mean": 0.09736281788690185,
+    "f_score_mean": 0.5080115071474827
+   }
+  },
+  "e2_tfrz_boff": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.017150221688290355,
+    "iou_mean": 0.7169904395937919,
+    "label_stability_mean": 0.79442138671875,
+    "label_stability_worst": 0.706298828125,
+    "rotation_jitter_mean": 6.866403836217404,
+    "f_score_mean": 0.42073205616038595
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.01196585276390995,
+    "iou_mean": 0.6681112092116783,
+    "label_stability_mean": 0.8450633081896551,
+    "label_stability_worst": 0.78759765625,
+    "rotation_jitter_mean": 11.325000851883722,
+    "f_score_mean": 0.530022010194208
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015438729457141153,
+    "iou_mean": 0.8172116756439209,
+    "label_stability_mean": 0.8758544921875,
+    "label_stability_worst": 0.76611328125,
+    "rotation_jitter_mean": 6.428119354557142,
+    "f_score_mean": 0.4799995786011447
+   }
+  },
+  "cs_pose10_dx1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013773194763489902,
+    "iou_mean": 0.8306217595934868,
+    "label_stability_mean": 0.896331787109375,
+    "label_stability_worst": 0.864013671875,
+    "rotation_jitter_mean": 0.3286416125952477,
+    "f_score_mean": 0.5010818985647664
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009686538131620822,
+    "iou_mean": 0.7809208590408852,
+    "label_stability_mean": 0.9240385910560345,
+    "label_stability_worst": 0.8984375,
+    "rotation_jitter_mean": 0.4829584035173154,
+    "f_score_mean": 0.6321293619642838
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014968951373008629,
+    "iou_mean": 0.8357302725315094,
+    "label_stability_mean": 0.891943359375,
+    "label_stability_worst": 0.791015625,
+    "rotation_jitter_mean": 0.2616679873535143,
+    "f_score_mean": 0.5067402908472924
+   }
+  },
+  "e3_base": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013520304852610457,
+    "iou_mean": 0.8430599436163903,
+    "label_stability_mean": 0.887725830078125,
+    "label_stability_worst": 0.849365234375,
+    "rotation_jitter_mean": 4.876269329920839,
+    "f_score_mean": 0.5149207548403185
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009156647908668327,
+    "iou_mean": 0.8045867229330128,
+    "label_stability_mean": 0.8322164601293104,
+    "label_stability_worst": 0.771240234375,
+    "rotation_jitter_mean": 9.480175338470637,
+    "f_score_mean": 0.6521400356596383
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014069844473277502,
+    "iou_mean": 0.8554714411497116,
+    "label_stability_mean": 0.8786865234375,
+    "label_stability_worst": 0.781494140625,
+    "rotation_jitter_mean": 6.5696724330720855,
+    "f_score_mean": 0.5316984903338403
+   }
+  },
+  "cs_pose10_dx1_dtemp10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013816454798033895,
+    "iou_mean": 0.8302338749170304,
+    "label_stability_mean": 0.894940185546875,
+    "label_stability_worst": 0.8642578125,
+    "rotation_jitter_mean": 0.32674135001366195,
+    "f_score_mean": 0.49888447358791604
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009717290782586659,
+    "iou_mean": 0.7792648529184276,
+    "label_stability_mean": 0.9230620285560345,
+    "label_stability_worst": 0.886962890625,
+    "rotation_jitter_mean": 0.5170396495508058,
+    "f_score_mean": 0.6281374932877395
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015026905235539364,
+    "iou_mean": 0.8333723723888398,
+    "label_stability_mean": 0.89193115234375,
+    "label_stability_worst": 0.79052734375,
+    "rotation_jitter_mean": 0.2731101749320086,
+    "f_score_mean": 0.502151132589012
+   }
+  },
+  "e1_intr_soft1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.01313294548835614,
+    "iou_mean": 0.8538707673549653,
+    "label_stability_mean": 0.876947021484375,
+    "label_stability_worst": 0.830078125,
+    "rotation_jitter_mean": 4.787094127311592,
+    "f_score_mean": 0.5337028226007614
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.0091736468501511,
+    "iou_mean": 0.8074813074079054,
+    "label_stability_mean": 0.8340348868534483,
+    "label_stability_worst": 0.794921875,
+    "rotation_jitter_mean": 8.719241572253571,
+    "f_score_mean": 0.6532373010904513
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.013335412067519831,
+    "iou_mean": 0.8698221892118454,
+    "label_stability_mean": 0.87366943359375,
+    "label_stability_worst": 0.79541015625,
+    "rotation_jitter_mean": 5.512015611885157,
+    "f_score_mean": 0.5629312634245129
+   }
+  },
+  "single_pose10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013742971953677328,
+    "iou_mean": 0.80722426623106,
+    "label_stability_mean": 0.943304443359375,
+    "label_stability_worst": 0.917724609375,
+    "rotation_jitter_mean": 0.21537201777073353,
+    "f_score_mean": 0.5089339914832088
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.010363545806266049,
+    "iou_mean": 0.761224627494812,
+    "label_stability_mean": 0.9196693157327587,
+    "label_stability_worst": 0.8828125,
+    "rotation_jitter_mean": 0.3895879411879866,
+    "f_score_mean": 0.5859107721826834
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015110313969169772,
+    "iou_mean": 0.8262511014938354,
+    "label_stability_mean": 0.9083740234375,
+    "label_stability_worst": 0.8095703125,
+    "rotation_jitter_mean": 0.22756269421155567,
+    "f_score_mean": 0.4804600923567028
+   }
+  },
+  "e2_toff_bfull": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013386151022330114,
+    "iou_mean": 0.8365156054496765,
+    "label_stability_mean": 0.89354248046875,
+    "label_stability_worst": 0.85498046875,
+    "rotation_jitter_mean": 4.445500039411103,
+    "f_score_mean": 0.5178472834811663
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009274588035821181,
+    "iou_mean": 0.8017777368940157,
+    "label_stability_mean": 0.8363247575431034,
+    "label_stability_worst": 0.78173828125,
+    "rotation_jitter_mean": 9.659408725092376,
+    "f_score_mean": 0.6420992295426673
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.01412070340720463,
+    "iou_mean": 0.8558736741542816,
+    "label_stability_mean": 0.89190673828125,
+    "label_stability_worst": 0.79833984375,
+    "rotation_jitter_mean": 5.601142588100663,
+    "f_score_mean": 0.5246888681001585
+   }
+  },
+  "c_pose10_dx10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013871685871637418,
+    "iou_mean": 0.8301890686154365,
+    "label_stability_mean": 0.89620361328125,
+    "label_stability_worst": 0.868408203125,
+    "rotation_jitter_mean": 0.3292397140178491,
+    "f_score_mean": 0.4955383095372013
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009788059114624558,
+    "iou_mean": 0.7748794535110737,
+    "label_stability_mean": 0.9342251481681034,
+    "label_stability_worst": 0.90576171875,
+    "rotation_jitter_mean": 0.5340058858138468,
+    "f_score_mean": 0.626378678012365
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015048831204586676,
+    "iou_mean": 0.8327953189611434,
+    "label_stability_mean": 0.89183349609375,
+    "label_stability_worst": 0.792236328125,
+    "rotation_jitter_mean": 0.27404731092831736,
+    "f_score_mean": 0.5015260969323572
+   }
+  },
+  "e3_dtemp10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013722810590592743,
+    "iou_mean": 0.836571229994297,
+    "label_stability_mean": 0.886474609375,
+    "label_stability_worst": 0.851806640625,
+    "rotation_jitter_mean": 3.9786062561816578,
+    "f_score_mean": 0.504651135578055
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009610705656817231,
+    "iou_mean": 0.789298020560166,
+    "label_stability_mean": 0.8924939385775862,
+    "label_stability_worst": 0.84619140625,
+    "rotation_jitter_mean": 8.52968684388143,
+    "f_score_mean": 0.6325043111911717
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014658502269731245,
+    "iou_mean": 0.8453984469175339,
+    "label_stability_mean": 0.8834716796875,
+    "label_stability_worst": 0.78369140625,
+    "rotation_jitter_mean": 6.036002687271595,
+    "f_score_mean": 0.5112540748415513
+   }
+  },
+  "e2_tfrz_bfull": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013520304852610457,
+    "iou_mean": 0.8430599436163903,
+    "label_stability_mean": 0.887725830078125,
+    "label_stability_worst": 0.849365234375,
+    "rotation_jitter_mean": 4.876269329920839,
+    "f_score_mean": 0.5149207548403185
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009156647908668327,
+    "iou_mean": 0.8045867229330128,
+    "label_stability_mean": 0.8322164601293104,
+    "label_stability_worst": 0.771240234375,
+    "rotation_jitter_mean": 9.480175338470637,
+    "f_score_mean": 0.6521400356596383
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014069844473277502,
+    "iou_mean": 0.8554714411497116,
+    "label_stability_mean": 0.8786865234375,
+    "label_stability_worst": 0.781494140625,
+    "rotation_jitter_mean": 6.5696724330720855,
+    "f_score_mean": 0.5316984903338403
+   }
+  },
+  "e2_toff_boff": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.017177458699990055,
+    "iou_mean": 0.7207148879766464,
+    "label_stability_mean": 0.79957275390625,
+    "label_stability_worst": 0.743896484375,
+    "rotation_jitter_mean": 5.921270402612556,
+    "f_score_mean": 0.429951762432266
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.011682137753520177,
+    "iou_mean": 0.6694773846659167,
+    "label_stability_mean": 0.8521518049568966,
+    "label_stability_worst": 0.793212890625,
+    "rotation_jitter_mean": 11.675045342293009,
+    "f_score_mean": 0.5433543693811309
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015649625517792795,
+    "iou_mean": 0.8154232949018478,
+    "label_stability_mean": 0.87957763671875,
+    "label_stability_worst": 0.771240234375,
+    "rotation_jitter_mean": 7.791946946616133,
+    "f_score_mean": 0.4610574952001719
+   }
+  },
+  "e3_pose0.1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013535147287318144,
+    "iou_mean": 0.8427232012152672,
+    "label_stability_mean": 0.890155029296875,
+    "label_stability_worst": 0.8466796875,
+    "rotation_jitter_mean": 2.7850418955770495,
+    "f_score_mean": 0.5141466243956703
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009134735206224893,
+    "iou_mean": 0.8065038405615708,
+    "label_stability_mean": 0.8373855064655172,
+    "label_stability_worst": 0.785400390625,
+    "rotation_jitter_mean": 5.164571162190837,
+    "f_score_mean": 0.6538904426217639
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.013936480007670973,
+    "iou_mean": 0.8564028948545456,
+    "label_stability_mean": 0.88214111328125,
+    "label_stability_worst": 0.77783203125,
+    "rotation_jitter_mean": 2.8781501811386097,
+    "f_score_mean": 0.5342242368036779
+   }
+  },
+  "e3_dx10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013763499456883318,
+    "iou_mean": 0.8322040513157845,
+    "label_stability_mean": 0.890911865234375,
+    "label_stability_worst": 0.851806640625,
+    "rotation_jitter_mean": 3.9626085078506916,
+    "f_score_mean": 0.5015238308047921
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009660206469224077,
+    "iou_mean": 0.7805586354485874,
+    "label_stability_mean": 0.9111580684267241,
+    "label_stability_worst": 0.8564453125,
+    "rotation_jitter_mean": 8.859681870975798,
+    "f_score_mean": 0.633770240804914
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014916591101782315,
+    "iou_mean": 0.8416202783584594,
+    "label_stability_mean": 0.88388671875,
+    "label_stability_worst": 0.779296875,
+    "rotation_jitter_mean": 5.830313066523687,
+    "f_score_mean": 0.504911801324843
+   }
+  },
+  "e2_toff_bsingle": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013610489333163753,
+    "iou_mean": 0.8239743337035179,
+    "label_stability_mean": 0.907012939453125,
+    "label_stability_worst": 0.87353515625,
+    "rotation_jitter_mean": 4.1398152130127865,
+    "f_score_mean": 0.5085829270928317
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009698110445337405,
+    "iou_mean": 0.7871006994411863,
+    "label_stability_mean": 0.8558981007543104,
+    "label_stability_worst": 0.79736328125,
+    "rotation_jitter_mean": 9.647048516190383,
+    "f_score_mean": 0.6201574324679489
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.01489629183000605,
+    "iou_mean": 0.842612761259079,
+    "label_stability_mean": 0.8887451171875,
+    "label_stability_worst": 0.78173828125,
+    "rotation_jitter_mean": 5.470467635676614,
+    "f_score_mean": 0.5075138730207147
+   }
+  },
+  "e1_intr_none": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013299096130872119,
+    "iou_mean": 0.8580896347761154,
+    "label_stability_mean": 0.866778564453125,
+    "label_stability_worst": 0.802978515625,
+    "rotation_jitter_mean": 4.9205057847280145,
+    "f_score_mean": 0.5326224994069951
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.00914630167924757,
+    "iou_mean": 0.8099771799712345,
+    "label_stability_mean": 0.8031974003232759,
+    "label_stability_worst": 0.768798828125,
+    "rotation_jitter_mean": 9.083168463399462,
+    "f_score_mean": 0.6606186031343586
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.013312136451333983,
+    "iou_mean": 0.8755464941263199,
+    "label_stability_mean": 0.8523681640625,
+    "label_stability_worst": 0.75732421875,
+    "rotation_jitter_mean": 6.453005050492895,
+    "f_score_mean": 0.587761139769009
+   }
+  },
+  "e2_ton_boff": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.016649388443098934,
+    "iou_mean": 0.7497830286622047,
+    "label_stability_mean": 0.829193115234375,
+    "label_stability_worst": 0.79833984375,
+    "rotation_jitter_mean": 6.369513391773039,
+    "f_score_mean": 0.41951596148393316
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.011605474225633678,
+    "iou_mean": 0.6824459762408815,
+    "label_stability_mean": 0.8531536233836207,
+    "label_stability_worst": 0.814697265625,
+    "rotation_jitter_mean": 10.344812677596051,
+    "f_score_mean": 0.5556079946156123
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015037254022047133,
+    "iou_mean": 0.8264860212802887,
+    "label_stability_mean": 0.86279296875,
+    "label_stability_worst": 0.756103515625,
+    "rotation_jitter_mean": 5.734881883437987,
+    "f_score_mean": 0.5023068635813871
+   }
+  },
+  "e0_b3_current": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013574354027031704,
+    "iou_mean": 0.815440547466278,
+    "label_stability_mean": 0.929583740234375,
+    "label_stability_worst": 0.90185546875,
+    "rotation_jitter_mean": 6.773064867037948,
+    "f_score_mean": 0.5252545015375409
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.010168973864041062,
+    "iou_mean": 0.7722741940925861,
+    "label_stability_mean": 0.8902629983836207,
+    "label_stability_worst": 0.867431640625,
+    "rotation_jitter_mean": 9.691775752145624,
+    "f_score_mean": 0.6008875863101327
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.01466632541614682,
+    "iou_mean": 0.8426246970891953,
+    "label_stability_mean": 0.823828125,
+    "label_stability_worst": 0.7158203125,
+    "rotation_jitter_mean": 9.815372811181856,
+    "f_score_mean": 0.5011605942641886
+   }
+  },
+  "e3s_pose10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013659364180384681,
+    "iou_mean": 0.8317144736647606,
+    "label_stability_mean": 0.903369140625,
+    "label_stability_worst": 0.870361328125,
+    "rotation_jitter_mean": 0.3231348893764133,
+    "f_score_mean": 0.5056012866448439
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009737582388097176,
+    "iou_mean": 0.782711401067931,
+    "label_stability_mean": 0.8970736799568966,
+    "label_stability_worst": 0.84716796875,
+    "rotation_jitter_mean": 0.49939265356574575,
+    "f_score_mean": 0.6225828741845535
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014800019776464052,
+    "iou_mean": 0.8384585946798324,
+    "label_stability_mean": 0.89327392578125,
+    "label_stability_worst": 0.7880859375,
+    "rotation_jitter_mean": 0.25838431021602837,
+    "f_score_mean": 0.5123357317127973
+   }
+  },
+  "e3s_l1d1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013782092939656843,
+    "iou_mean": 0.8302882581949234,
+    "label_stability_mean": 0.888818359375,
+    "label_stability_worst": 0.85009765625,
+    "rotation_jitter_mean": 4.452109534638671,
+    "f_score_mean": 0.5020044747988658
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009679092127742572,
+    "iou_mean": 0.7785136884656446,
+    "label_stability_mean": 0.9020827720905172,
+    "label_stability_worst": 0.843994140625,
+    "rotation_jitter_mean": 8.569877346669374,
+    "f_score_mean": 0.6289761243528933
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.01500306501847993,
+    "iou_mean": 0.8402409255504608,
+    "label_stability_mean": 0.8830078125,
+    "label_stability_worst": 0.781982421875,
+    "rotation_jitter_mean": 6.378538383462948,
+    "f_score_mean": 0.5010651478330196
+   }
+  },
+  "e3s_l1d0.1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.01367879163870712,
+    "iou_mean": 0.8349997997283936,
+    "label_stability_mean": 0.884332275390625,
+    "label_stability_worst": 0.851806640625,
+    "rotation_jitter_mean": 4.390039110443451,
+    "f_score_mean": 0.5116988762190007
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009520340546805119,
+    "iou_mean": 0.7862578630447388,
+    "label_stability_mean": 0.8830482219827587,
+    "label_stability_worst": 0.837646484375,
+    "rotation_jitter_mean": 9.222543708507372,
+    "f_score_mean": 0.634640270624165
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014792038649729805,
+    "iou_mean": 0.8427342802286149,
+    "label_stability_mean": 0.88406982421875,
+    "label_stability_worst": 0.78369140625,
+    "rotation_jitter_mean": 5.657997986400806,
+    "f_score_mean": 0.5113204149129282
+   }
+  },
+  "e3_pose100": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013722074649049992,
+    "iou_mean": 0.8345474049448967,
+    "label_stability_mean": 0.9047607421875,
+    "label_stability_worst": 0.876708984375,
+    "rotation_jitter_mean": 0.05068911624404836,
+    "f_score_mean": 0.5013012106412619
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009392735633470664,
+    "iou_mean": 0.7940599630618917,
+    "label_stability_mean": 0.8666739628232759,
+    "label_stability_worst": 0.820556640625,
+    "rotation_jitter_mean": 0.05744903283126793,
+    "f_score_mean": 0.6448001193283517
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.0149550415176644,
+    "iou_mean": 0.8428445369005203,
+    "label_stability_mean": 0.88668212890625,
+    "label_stability_worst": 0.7880859375,
+    "rotation_jitter_mean": 0.03687486718956786,
+    "f_score_mean": 0.5019591706714318
+   }
+  },
+  "c_dx1_dtemp10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013715782922388703,
+    "iou_mean": 0.8356819331645966,
+    "label_stability_mean": 0.88985595703125,
+    "label_stability_worst": 0.850341796875,
+    "rotation_jitter_mean": 4.184399384386127,
+    "f_score_mean": 0.5041855773041217
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009596774894770331,
+    "iou_mean": 0.7862617188486559,
+    "label_stability_mean": 0.8982775457974138,
+    "label_stability_worst": 0.845703125,
+    "rotation_jitter_mean": 8.911495806411112,
+    "f_score_mean": 0.6352424176328108
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014726319946755616,
+    "iou_mean": 0.844626298546791,
+    "label_stability_mean": 0.884521484375,
+    "label_stability_worst": 0.7841796875,
+    "rotation_jitter_mean": 5.6757044122502585,
+    "f_score_mean": 0.5096418429530041
+   }
+  },
+  "e2_ton_bsingle": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013617227669699422,
+    "iou_mean": 0.8387500241398811,
+    "label_stability_mean": 0.89185791015625,
+    "label_stability_worst": 0.836669921875,
+    "rotation_jitter_mean": 4.865890275320848,
+    "f_score_mean": 0.5124165095072364
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.0095008420053371,
+    "iou_mean": 0.7919030600580675,
+    "label_stability_mean": 0.8662951239224138,
+    "label_stability_worst": 0.818603515625,
+    "rotation_jitter_mean": 8.910417394236603,
+    "f_score_mean": 0.6366393305842526
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014502447378500833,
+    "iou_mean": 0.8468642055988311,
+    "label_stability_mean": 0.86578369140625,
+    "label_stability_worst": 0.76123046875,
+    "rotation_jitter_mean": 5.506651248552686,
+    "f_score_mean": 0.5207724216829368
+   }
+  },
+  "e3_dtemp1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013647653795081361,
+    "iou_mean": 0.8404308468103409,
+    "label_stability_mean": 0.8896240234375,
+    "label_stability_worst": 0.853515625,
+    "rotation_jitter_mean": 4.305998904726421,
+    "f_score_mean": 0.5073637094977
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009590563260922986,
+    "iou_mean": 0.7975893842762914,
+    "label_stability_mean": 0.8798491379310345,
+    "label_stability_worst": 0.823486328125,
+    "rotation_jitter_mean": 8.984028790418025,
+    "f_score_mean": 0.630610108613607
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014295083211216062,
+    "iou_mean": 0.8524266749620437,
+    "label_stability_mean": 0.87984619140625,
+    "label_stability_worst": 0.781982421875,
+    "rotation_jitter_mean": 4.950415774248003,
+    "f_score_mean": 0.5215142214257652
+   }
+  },
+  "e2_tfrz_bsingle": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013592497746925693,
+    "iou_mean": 0.8350654274225235,
+    "label_stability_mean": 0.898193359375,
+    "label_stability_worst": 0.851806640625,
+    "rotation_jitter_mean": 4.533261412918334,
+    "f_score_mean": 0.5128479478957455
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009480162755248977,
+    "iou_mean": 0.7860599859007473,
+    "label_stability_mean": 0.8801690463362069,
+    "label_stability_worst": 0.829345703125,
+    "rotation_jitter_mean": 9.695088520288392,
+    "f_score_mean": 0.636129868023622
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014739993585546018,
+    "iou_mean": 0.845155093073845,
+    "label_stability_mean": 0.88424072265625,
+    "label_stability_worst": 0.781982421875,
+    "rotation_jitter_mean": 5.559040404206227,
+    "f_score_mean": 0.5129685075451571
+   }
+  },
+  "e2_ton_bfull": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013409909690728531,
+    "iou_mean": 0.8459724009037017,
+    "label_stability_mean": 0.874920654296875,
+    "label_stability_worst": 0.83203125,
+    "rotation_jitter_mean": 5.1580564508732225,
+    "f_score_mean": 0.5210690178684638
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009253111404008255,
+    "iou_mean": 0.8056229065204489,
+    "label_stability_mean": 0.8306084994612069,
+    "label_stability_worst": 0.770751953125,
+    "rotation_jitter_mean": 9.220884193694056,
+    "f_score_mean": 0.6478936714233647
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.01377369326324301,
+    "iou_mean": 0.8612549632787705,
+    "label_stability_mean": 0.87330322265625,
+    "label_stability_worst": 0.788330078125,
+    "rotation_jitter_mean": 6.010550120426285,
+    "f_score_mean": 0.5472603463886636
+   }
+  },
+  "cs_pose10_dx10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.01385352908981898,
+    "iou_mean": 0.8290870025753975,
+    "label_stability_mean": 0.89573974609375,
+    "label_stability_worst": 0.86572265625,
+    "rotation_jitter_mean": 0.3228133588358678,
+    "f_score_mean": 0.49621677817510274
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.00978310622050541,
+    "iou_mean": 0.774574037255912,
+    "label_stability_mean": 0.9366160425646551,
+    "label_stability_worst": 0.90966796875,
+    "rotation_jitter_mean": 0.5549930791507159,
+    "f_score_mean": 0.6270500817163136
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015102751801181554,
+    "iou_mean": 0.83294175863266,
+    "label_stability_mean": 0.89215087890625,
+    "label_stability_worst": 0.7919921875,
+    "rotation_jitter_mean": 0.27055327439542426,
+    "f_score_mean": 0.49929021742669705
+   }
+  },
+  "e2_ton_bfrz": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.014040123844202335,
+    "iou_mean": 0.8293180495500565,
+    "label_stability_mean": 0.882989501953125,
+    "label_stability_worst": 0.836181640625,
+    "rotation_jitter_mean": 4.566124218829148,
+    "f_score_mean": 0.49191059367566226
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009886594342577847,
+    "iou_mean": 0.7758760863337023,
+    "label_stability_mean": 0.9038338496767241,
+    "label_stability_worst": 0.860107421875,
+    "rotation_jitter_mean": 8.25862790433676,
+    "f_score_mean": 0.6245277197308711
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.0146276656788086,
+    "iou_mean": 0.8443602740764617,
+    "label_stability_mean": 0.8788818359375,
+    "label_stability_worst": 0.76416015625,
+    "rotation_jitter_mean": 6.163705612470778,
+    "f_score_mean": 0.5111902467389726
+   }
+  },
+  "e3s_pose1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013611247138916089,
+    "iou_mean": 0.8338802516460418,
+    "label_stability_mean": 0.90115966796875,
+    "label_stability_worst": 0.8515625,
+    "rotation_jitter_mean": 1.159404627172339,
+    "f_score_mean": 0.508948840347364
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009624635585998569,
+    "iou_mean": 0.7848624258205809,
+    "label_stability_mean": 0.8880657327586207,
+    "label_stability_worst": 0.851806640625,
+    "rotation_jitter_mean": 2.093270430112415,
+    "f_score_mean": 0.6289387254953476
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014627676868006756,
+    "iou_mean": 0.8440712541341782,
+    "label_stability_mean": 0.8860107421875,
+    "label_stability_worst": 0.778564453125,
+    "rotation_jitter_mean": 1.1482363021928972,
+    "f_score_mean": 0.5153414601701762
+   }
+  },
+  "e3_dx0.1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013645085148486755,
+    "iou_mean": 0.8415488809347152,
+    "label_stability_mean": 0.88656005859375,
+    "label_stability_worst": 0.84765625,
+    "rotation_jitter_mean": 4.548811366504433,
+    "f_score_mean": 0.508822488749805
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009304331440490839,
+    "iou_mean": 0.8002559727635877,
+    "label_stability_mean": 0.8468312230603449,
+    "label_stability_worst": 0.78125,
+    "rotation_jitter_mean": 9.344137702381474,
+    "f_score_mean": 0.6447758346268815
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014197676077133634,
+    "iou_mean": 0.8551706880331039,
+    "label_stability_mean": 0.8833251953125,
+    "label_stability_worst": 0.779052734375,
+    "rotation_jitter_mean": 5.340085342804045,
+    "f_score_mean": 0.5274295960209484
+   }
+  },
+  "e3_pose1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.01356582767366148,
+    "iou_mean": 0.8416073977947235,
+    "label_stability_mean": 0.893084716796875,
+    "label_stability_worst": 0.855224609375,
+    "rotation_jitter_mean": 1.1221972111571852,
+    "f_score_mean": 0.5115752304734402
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009190167610937227,
+    "iou_mean": 0.8072406485162932,
+    "label_stability_mean": 0.8409297548491379,
+    "label_stability_worst": 0.79248046875,
+    "rotation_jitter_mean": 1.7933881167716046,
+    "f_score_mean": 0.6522205983909307
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014047378084211429,
+    "iou_mean": 0.8555779188871384,
+    "label_stability_mean": 0.8825439453125,
+    "label_stability_worst": 0.77587890625,
+    "rotation_jitter_mean": 1.1457862290346008,
+    "f_score_mean": 0.529127917872373
+   }
+  },
+  "e3s_pose100": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013743626141185294,
+    "iou_mean": 0.8291119277477265,
+    "label_stability_mean": 0.906329345703125,
+    "label_stability_worst": 0.880859375,
+    "rotation_jitter_mean": 0.0652567789240045,
+    "f_score_mean": 0.501452821660234
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.00970652431223504,
+    "iou_mean": 0.7792495468567158,
+    "label_stability_mean": 0.9209236934267241,
+    "label_stability_worst": 0.888671875,
+    "rotation_jitter_mean": 0.07871419817977478,
+    "f_score_mean": 0.6271733461128232
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.015110869170986418,
+    "iou_mean": 0.8335612893104554,
+    "label_stability_mean": 0.89510498046875,
+    "label_stability_worst": 0.795654296875,
+    "rotation_jitter_mean": 0.03903052930700522,
+    "f_score_mean": 0.5031462359554928
+   }
+  },
+  "e3s_dx0.1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013592201373463347,
+    "iou_mean": 0.8344397723674775,
+    "label_stability_mean": 0.897198486328125,
+    "label_stability_worst": 0.85107421875,
+    "rotation_jitter_mean": 4.837578913364848,
+    "f_score_mean": 0.5113707938741623
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009489442450873542,
+    "iou_mean": 0.788485050201416,
+    "label_stability_mean": 0.8737203663793104,
+    "label_stability_worst": 0.825439453125,
+    "rotation_jitter_mean": 9.219733829857242,
+    "f_score_mean": 0.6359619784407615
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014700634646262983,
+    "iou_mean": 0.8453775495290756,
+    "label_stability_mean": 0.8819091796875,
+    "label_stability_worst": 0.775634765625,
+    "rotation_jitter_mean": 5.3656233065352055,
+    "f_score_mean": 0.516955304520655
+   }
+  },
+  "e3s_base": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013592497746925693,
+    "iou_mean": 0.8350654274225235,
+    "label_stability_mean": 0.898193359375,
+    "label_stability_worst": 0.851806640625,
+    "rotation_jitter_mean": 4.533261412918334,
+    "f_score_mean": 0.5128479478957455
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009480162755248977,
+    "iou_mean": 0.7860599859007473,
+    "label_stability_mean": 0.8801690463362069,
+    "label_stability_worst": 0.829345703125,
+    "rotation_jitter_mean": 9.695088520288392,
+    "f_score_mean": 0.636129868023622
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014739993585546018,
+    "iou_mean": 0.845155093073845,
+    "label_stability_mean": 0.88424072265625,
+    "label_stability_worst": 0.781982421875,
+    "rotation_jitter_mean": 5.559040404206227,
+    "f_score_mean": 0.5129685075451571
+   }
+  },
+  "e3s_dtemp0.1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013624458937376984,
+    "iou_mean": 0.8347775280475617,
+    "label_stability_mean": 0.89765625,
+    "label_stability_worst": 0.851318359375,
+    "rotation_jitter_mean": 4.6672320604466915,
+    "f_score_mean": 0.5111291763429919
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009512727024113116,
+    "iou_mean": 0.7876625410441694,
+    "label_stability_mean": 0.8710011449353449,
+    "label_stability_worst": 0.81103515625,
+    "rotation_jitter_mean": 9.348968331718213,
+    "f_score_mean": 0.6353857699945868
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014704362430443938,
+    "iou_mean": 0.8450099796056747,
+    "label_stability_mean": 0.88377685546875,
+    "label_stability_worst": 0.777587890625,
+    "rotation_jitter_mean": 4.976597536047935,
+    "f_score_mean": 0.5153576220527316
+   }
+  },
+  "e3_l1d0.1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.01375930396853053,
+    "iou_mean": 0.8381887942552566,
+    "label_stability_mean": 0.88551025390625,
+    "label_stability_worst": 0.8486328125,
+    "rotation_jitter_mean": 4.3278012201398095,
+    "f_score_mean": 0.5053489870628112
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009703005281383494,
+    "iou_mean": 0.796732602448299,
+    "label_stability_mean": 0.8889244342672413,
+    "label_stability_worst": 0.841552734375,
+    "rotation_jitter_mean": 8.807352675532798,
+    "f_score_mean": 0.6262451393549407
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014417014588897648,
+    "iou_mean": 0.8494141548871994,
+    "label_stability_mean": 0.8811767578125,
+    "label_stability_worst": 0.773681640625,
+    "rotation_jitter_mean": 5.752157228452736,
+    "f_score_mean": 0.5158828847910739
+   }
+  },
+  "e3s_dx10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.0137614447447014,
+    "iou_mean": 0.831614750623703,
+    "label_stability_mean": 0.8903564453125,
+    "label_stability_worst": 0.854248046875,
+    "rotation_jitter_mean": 4.334099258209385,
+    "f_score_mean": 0.5022287956030157
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009671141586330442,
+    "iou_mean": 0.7805970352271507,
+    "label_stability_mean": 0.9163018588362069,
+    "label_stability_worst": 0.855712890625,
+    "rotation_jitter_mean": 8.816935564778728,
+    "f_score_mean": 0.63343430985188
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014993881107071092,
+    "iou_mean": 0.8408530086278916,
+    "label_stability_mean": 0.88341064453125,
+    "label_stability_worst": 0.78271484375,
+    "rotation_jitter_mean": 6.747938409979126,
+    "f_score_mean": 0.5027137022620591
+   }
+  },
+  "e3_pose10": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.013576307060377112,
+    "iou_mean": 0.8381693914532662,
+    "label_stability_mean": 0.90146484375,
+    "label_stability_worst": 0.860107421875,
+    "rotation_jitter_mean": 0.2808913953816504,
+    "f_score_mean": 0.5082947547747755
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009290631801326362,
+    "iou_mean": 0.7990240721867002,
+    "label_stability_mean": 0.8363500134698276,
+    "label_stability_worst": 0.797119140625,
+    "rotation_jitter_mean": 0.3770250991455979,
+    "f_score_mean": 0.6507772210217627
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014529496751785035,
+    "iou_mean": 0.8482775330543518,
+    "label_stability_mean": 0.8841064453125,
+    "label_stability_worst": 0.775146484375,
+    "rotation_jitter_mean": 0.2424533323315597,
+    "f_score_mean": 0.5184159899062678
+   }
+  },
+  "e3s_dtemp1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.01367947563167661,
+    "iou_mean": 0.8360054701566696,
+    "label_stability_mean": 0.88531494140625,
+    "label_stability_worst": 0.853271484375,
+    "rotation_jitter_mean": 4.225645835522627,
+    "f_score_mean": 0.5105833638439876
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.009491110247718284,
+    "iou_mean": 0.7867321043178953,
+    "label_stability_mean": 0.8694857893318966,
+    "label_stability_worst": 0.81787109375,
+    "rotation_jitter_mean": 9.218314259550096,
+    "f_score_mean": 0.6372397615100753
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014714760941171513,
+    "iou_mean": 0.8434051394462585,
+    "label_stability_mean": 0.88409423828125,
+    "label_stability_worst": 0.784423828125,
+    "rotation_jitter_mean": 5.70211878871348,
+    "f_score_mean": 0.5162385019356773
+   }
+  },
+  "e3_dtemp0.1": {
+   "bearPDD_Idlerotate180RRM": {
+    "chamfer_l1_mean": 0.01355114478888279,
+    "iou_mean": 0.8421193525195122,
+    "label_stability_mean": 0.892352294921875,
+    "label_stability_worst": 0.848388671875,
+    "rotation_jitter_mean": 4.195769176491319,
+    "f_score_mean": 0.5128995885355063
+   },
+   "markerman_StandingDodgeRight": {
+    "chamfer_l1_mean": 0.00915142611637667,
+    "iou_mean": 0.8048859176964596,
+    "label_stability_mean": 0.8344558189655172,
+    "label_stability_worst": 0.772705078125,
+    "rotation_jitter_mean": 9.126148873842073,
+    "f_score_mean": 0.654016777361835
+   },
+   "bear84Q_RunforwardRM": {
+    "chamfer_l1_mean": 0.014026439656406039,
+    "iou_mean": 0.8559503078460693,
+    "label_stability_mean": 0.88270263671875,
+    "label_stability_worst": 0.7802734375,
+    "rotation_jitter_mean": 5.372263225969254,
+    "f_score_mean": 0.5306457088948531
+   }
+  }
+ }
+}

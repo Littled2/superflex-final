@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Table 3.5</title>
+<style>body{font-family:Arial,sans-serif;font-size:10pt;margin:24px;color:#000;background:#fff}
+table{border-collapse:collapse}th,td{border:1px solid #000;padding:3px 6px;text-align:left;vertical-align:top}
+th{background:#f2f2f2}p{margin:0 0 6px}</style></head><body>
+<p><b>Table: SuperFlex applied to each frame against the full method, mean over the 11 test animations. Change: relative change of the full method. Full method better on: the number of test animations on which the full method is better. † SuperFlex barely bends its primitives, so its bending jitter is not comparable.</b></p>
+<table><tr><th>Metric</th><th>SuperFlex (per frame)</th><th>Full method</th><th>Change</th><th>Full method better on</th></tr>
+<tr><td>Chamfer ↓</td><td>0.0171</td><td>0.0121</td><td>-30%</td><td>11 of 11</td></tr>
+<tr><td>IoU ↑</td><td>0.655</td><td>0.806</td><td>+23%</td><td>11 of 11</td></tr>
+<tr><td>Primitives</td><td>7.5 (varies 3–13)</td><td>7.7 (fixed)</td><td>fixed count</td><td>–</td></tr>
+<tr><td>Label stability ↑</td><td>0.523</td><td>0.862</td><td>+65%</td><td>10 of 11</td></tr>
+<tr><td>Rotation jitter (°) ↓</td><td>7.77</td><td>0.35</td><td>-95%</td><td>11 of 11</td></tr>
+<tr><td>Position jitter (%) ↓</td><td>3.25</td><td>0.63</td><td>-81%</td><td>11 of 11</td></tr>
+<tr><td>Bending jitter ↓</td><td>1.00 †</td><td>1.07</td><td>not comparable †</td><td>–</td></tr>
+</table></body></html>

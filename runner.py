@@ -140,8 +140,8 @@ def fit_animation(animation, animation_path, tracked_points, normalisation, out_
     np.savez(os.path.join(out_folder, "samples.npz"), face_idx=tracked_points.face_idx, bary=tracked_points.coordinates)
     
     metadata = {
-        "anime": os.path.abspath(animation_path),
-        "seed": seed,
+        "script": "runner.py", "anime": os.path.abspath(ANIMATION_PATH),
+        "seed": SEED,
         "norm_translation": np.asarray(normalisation[0]).tolist(), "norm_scale": float(normalisation[1]),
         "frames": [0] + frames,
         "shape_free": shape_free,
@@ -227,36 +227,4 @@ def run_experiment(animation_path, checkpoint_folder, output_folder, use_average
 
 
 if __name__ == "__main__":
-
-
-    # --- settings ---------------------------------------------------------------
-    ANIMATION_PATH = "data/DT4D/animals/duck_fly/duck_fly.anime"
-    OUTPUT_FOLDER = "results/duck_fly"
-    CHECKPOINT_FOLDER = "checkpoints/superflex"   # SuperFlex's ckpt.pt + config.yaml
-    DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
-    
-    USE_AVERAGE_SHAPE = True          # Nyana's average shape (pass 1 + average); False = frame 0's shape
-    USE_NORM_AND_REG = True
-    POSE_ANCHOR_WEIGHT = 10.0
-    STEPS_FRAME_0 = 1000          # refinement steps on frame 0
-    STEPS_POSE_ONLY = 200         # pose-only steps on each later frame
-    STEPS_ALL = 500               # then steps on everything that is not fixed, on each later frame
-    POSE_LEARNING_RATE_BOOST = 5.0  # learning-rate multiplier for the pose-only steps
-    SEAL_VOXELS = 3               # voxels used to close gaps in the mesh before filling
-    FRAME_STEP = 1                # fit every frame
-    SEED = 0
-
-
-    REG_HANDLER_KEYS = ["assign_matrix", "scale", "rotation", "translation", "exponents", "exist", "tapering", "bending"]             
-    REG_POSE = ("translation", "raw_rotation")
-    REG_DEFORMATION = ("raw_tapering", "raw_bending")
-    REG_SHAPE = ("raw_scale", "raw_exponents")
-    REG_BASE_LEARNING_RATE = {"raw_scale": 2e-2, "raw_exponents": 1e-2, "raw_tapering": 7e-3, "raw_bending": 6e-3}
-
-
-    # Perform a full run with these parameters
-    run_experiment(ANIMATION_PATH, CHECKPOINT_FOLDER, OUTPUT_FOLDER, use_average_shape=USE_AVERAGE_SHAPE, use_norm_and_reg=USE_NORM_AND_REG,
-                   pose_anchor_weight=POSE_ANCHOR_WEIGHT, seal_voxels=SEAL_VOXELS, steps_frame_0=STEPS_FRAME_0, steps_pose_only=STEPS_POSE_ONLY,
-                   steps_all=STEPS_ALL, pose_learning_rate_boost=POSE_LEARNING_RATE_BOOST, frame_step=FRAME_STEP, reg_handler_keys=REG_HANDLER_KEYS,
-                   reg_pose=REG_POSE, reg_deformation=REG_DEFORMATION, reg_shape=REG_SHAPE, reg_base_learning_rate=REG_BASE_LEARNING_RATE,
-                   seed=SEED, device=DEVICE)
+    main()
