@@ -29,7 +29,7 @@ bash scripts/download_checkpoints.sh
 ```
 
 Then download [DeformingThings4D](https://github.com/rabbityl/DeformingThings4D) (access must be requested).
-The deforming things 4D dataset is split into animal
+The deforming things 4D dataset is split into animals and humanoids. Each has a set of animation folders containing anime files.
 ```
 Deforming Things 4D/
 ├──├──humanoids (200 animations, 34228 frames)
