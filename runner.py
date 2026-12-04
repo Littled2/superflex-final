@@ -110,7 +110,7 @@ def fit_animation(animation, tracked_points, normalisation, out_folder, start_ha
     np.savez(os.path.join(out_folder, "samples.npz"), face_idx=tracked_points.face_idx, bary=tracked_points.coordinates)
     
     metadata = {
-        "script": "run_me.py", "anime": os.path.abspath(ANIMATION_PATH),
+        "script": "runner.py", "anime": os.path.abspath(ANIMATION_PATH),
         "seed": SEED,
         "norm_translation": np.asarray(normalisation[0]).tolist(), "norm_scale": float(normalisation[1]),
         "frames": [0] + frames, "shape_free": shape_free,
