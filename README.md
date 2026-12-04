@@ -17,7 +17,7 @@ sfdt4d/
 results/
 ├── data                   # Raw data from testing
 └── figures                # Figures: graphs etc... used for the report
-runner.py                  # Runs our method (start here)
+runner.py                  # Runs a slightly simplified version of the method (start here)
 superflex/                 # Original SuperFlex code
 regulariser_experiments.py # Experiments runner
 split-runner.py            # Split Runner
