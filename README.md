@@ -46,7 +46,7 @@ Deforming Things 4D/
 A GPU is recommended: there is a fair amount of data, and processing on a CPU takes a very long time.
 
 ## Usage
-
+Here's you run our method:
 The SuperFlex model comes pre-trained so there is no training necessary.
 Edit the settings at the top of `runner.py` (data source, output folder, etc. such that the data source is in the form DT4D/animals_humanoids/<name>/<name>.anime), then run:
 
@@ -62,7 +62,18 @@ You can run it by running:
 ```bash
 python split-runner.py
 ```
+## Regulariser Experiments
+This was our experimentation to find the parameters. You can run it the following way:
 
+```bash
+python regulariser_experiments.py <experiment> <path to .anime> <output folder>
+```
+
+The experiments are: 
+m_baseline: Procrustes
+m_avg: + averaging
+m_reg: + regularisation
+m_avg_reg
 ## Outputs
 
 ```
