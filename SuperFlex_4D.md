@@ -17,6 +17,7 @@ runner.py          # Runs our method (start here)
 superflex/         # Original SuperFlex code
 ```
 For splitting, go to the feature/splitting branch and run split-runner.py
+For metrics, go to the feature/procrustes-variation branch and run regulariser_experiments.py
 
 ## Setup
 
