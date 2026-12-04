@@ -13,9 +13,10 @@ sfdt4d/
 ├── consistent.py  # Updated optimisation and Procrustes transfer
 ├── dt4d.py        # Dataset processing: import files, sample points, normalise data
 └── metrics.py     # Evaluation metrics (IoU, Chamfer distance, jitter, etc.)
-runner.py          # Runs our method
+runner.py          # Runs our method (start here)
 superflex/         # Original SuperFlex code
 ```
+For splitting, go to the feature/splitting branch and run split.py
 
 ## Setup
 
