@@ -1,31 +1,46 @@
-SuperFlex-4D: Temporally consistent primitive decomposition of dynamic scenes 
+# SuperFlex-4D: Temporally Consistent Primitive Decomposition of Dynamic Scenes
 
-This repo extends SuperFlex (ECCV 2026) which processes a point cloud into deformable superquadric primitives, so that it can fit animated meshes from DeformingThings4D (DT4D). 
-The original SuperFlex was designed to fit static 3D point clouds, and is only capable of fitting each frame of an animation independently. This gives no link between the primitives of different frames.
-As an object deforms over time,  lack of primitive consistency over frames makes it much more difficult to identify the underlying structure of an object for manipulation.
-Our extension tackles this. We produce primitives once and track them frame to frame.
+This repo extends [SuperFlex](https://github.com/gabrieltavernini/superflex) (ECCV 2026), which decomposes a point cloud into deformable superquadric primitives, so that it can fit animated meshes from [DeformingThings4D](https://github.com/rabbityl/DeformingThings4D) (DT4D).
 
-Repository layout:
+The original SuperFlex was designed for static 3D point clouds and can only fit each frame of an animation independently, so there is no link between the primitives of different frames. As an object deforms over time, this lack of consistency makes it much harder to identify the object's underlying structure for manipulation.
+
+Our extension tackles this: we produce primitives once and track them from frame to frame.
+
+## Repository layout
+
+```
 sfdt4d/
-├── consistent.py  # Handles updated optimization and procrustes
-├── dt4d.py        # Dataset Processing: import files, sample points, normalize data
-└── metrics.py     # Computes the metrics that we use (IoU, Chamfer Distance, Jitter, etc...)
+├── consistent.py  # Updated optimisation and Procrustes transfer
+├── dt4d.py        # Dataset processing: import files, sample points, normalise data
+└── metrics.py     # Evaluation metrics (IoU, Chamfer distance, jitter, etc.)
 runner.py          # Runs our method
-superflex/         # Original SuperFlex repo
+superflex/         # Original SuperFlex code
+```
 
-Setup:
+## Setup
+
+```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e .
 bash scripts/download_checkpoints.sh
+```
 
-Then download Deforming Things 4D (Access must be requested)
+Then download [DeformingThings4D](https://github.com/rabbityl/DeformingThings4D) (access must be requested).
 
-A GPU is recommended, as it is a fair amount of data and the processing will take a very long time locally,
+A GPU is recommended: there is a fair amount of data, and processing on a CPU takes a very long time.
 
-Edit the settings at the top of your runner.py file (data source etc...) and then run it.
+## Usage
 
-Outputs:
+Edit the settings at the top of `runner.py` (data source, output folder, etc.), then run:
+
+```bash
+python runner.py
+```
+
+## Outputs
+
+```
 results/duck_fly/
 ├── shape_free/
 ├── frame_0000.npz ...
@@ -33,4 +48,5 @@ results/duck_fly/
 ├── samples.npz
 ├── run_meta.json
 ├── report.json
-└── metrics.json 
+└── metrics.json
+```
