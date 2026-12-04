@@ -35,7 +35,7 @@ def load_model(checkpoint_dir, device, checkpoint_file_name="ckpt.pt"):
 
 
 @torch.no_grad()
-def get_predictions(model, points, device, name = "frame_0"):
+def get_predictions(model, points, device, name="frame_0"):
     """
     Run inference on a single point cloud
 
@@ -75,7 +75,9 @@ def single_handler(source, index, points, name, reg_handler_keys):
 
 class ConsistentSQOptimization(SuperQOptimization):
     """
-    SuperFlex's optimiser changed so each frame keeps the same primatives
+    SuperFlex's optimiser changed so each frame keeps the same primatives.
+
+    Extends the SuperQOptimization class from Superflex
 
     """
 
@@ -92,9 +94,9 @@ class ConsistentSQOptimization(SuperQOptimization):
 
         # 
         external_data = {
-            "points":      [torch.as_tensor(surface_points, dtype=torch.float32, device=device)],
-            "points_iou":  [torch.as_tensor(volume_points,  dtype=torch.float32, device=device)],
-            "occupancies": [torch.as_tensor(occupancy,      dtype=torch.bool,    device=device)],
+            "points": [torch.as_tensor(surface_points, dtype=torch.float32, device=device)],
+            "points_iou": [torch.as_tensor(volume_points, dtype=torch.float32, device=device)],
+            "occupancies": [torch.as_tensor(occupancy, dtype=torch.bool, device=device)],
         }
         super().__init__(handler, indices=[0], device=device, cfg=config, external_data=external_data)
 
@@ -178,6 +180,7 @@ class ConsistentSQOptimization(SuperQOptimization):
 
         # Compute losses
         loss, logs = super().compute_losses(forward_output)
+        
         #how far did it move from translation during optimization?
         if self.pose_anchor_weight > 0: 
             distance = (((self.translation - self.start_translation) ** 2).sum(-1)
