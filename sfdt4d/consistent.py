@@ -12,13 +12,9 @@ from superflex.superflex import SuperFlex
 
 from superflex.data.dataloader import normalize_points, denormalize_outdict
 
-HANDLER_KEYS = ["assign_matrix", "scale", "rotation", "translation", "exponents",
-                "exist", "tapering", "bending"]
-POSE = ("translation", "raw_rotation")
-DEFORMATION = ("raw_tapering", "raw_bending")
-SHAPE = ("raw_scale", "raw_exponents")
-BASE_LEARNING_RATE = {"raw_scale": 2e-2, "raw_exponents": 1e-2, "raw_tapering": 7e-3, "raw_bending": 6e-3}
 
+
+                
 def load_model(checkpoint_dir, device, checkpoint_file_name="ckpt.pt"):
     """
     Loads a model from a checkpont file
@@ -62,13 +58,13 @@ def get_predictions(model, points, device, name = "frame_0"):
 
 
 
-def single_handler(source, index, points, name):
+def single_handler(source, index, points, name, reg_handler_keys):
     """
     Copy one item of a handler to a fresh 1-item handler
 
     """
 
-    data = {key: np.array(getattr(source, key)[index:index + 1], copy=True) for key in HANDLER_KEYS}
+    data = {key: np.array(getattr(source, key)[index:index + 1], copy=True) for key in reg_handler_keys}
     data["names"] = np.array([name])
     data["pc"] = points[None].astype(np.float32)
     handler = PredictionHandler(data)
@@ -83,7 +79,7 @@ class ConsistentSQOptimization(SuperQOptimization):
 
     """
 
-    def __init__(self, handler, surface_points, volume_points, occupancy, normalisation, labels=None, label_weight=1.0, fix_shape=False, shape=None, pose_anchor_weight=0.0, device="cuda"):
+    def __init__(self, handler, surface_points, volume_points, occupancy, normalisation, labels=None, label_weight=1.0, fix_shape=False, shape=None, pose_anchor_weight=0.0, reg_shape=None, device="cuda"):
 
         # Check there's the right number of points in the shape
         assert surface_points.shape == (4096, 3) and volume_points.shape == (100_000, 3), "SuperQOptimization hard-codes 100k volume + 4096 surface points"
@@ -111,7 +107,7 @@ class ConsistentSQOptimization(SuperQOptimization):
                 self.raw_exponents.copy_(shape["raw_exponents"].to(device))
 
         if fix_shape:
-            self.frozen = set(SHAPE) | {"raw_tapering"}
+            self.frozen = set(reg_shape) | {"raw_tapering"}
         else:
             self.frozen = set()
 
@@ -236,7 +232,8 @@ class ConsistentSQOptimization(SuperQOptimization):
             return handler, [handler.get_mesh(index, resolution=30)]
         return handler
 
-def run_stage(optimiser: ConsistentSQOptimization, trainable, steps, learning_rate_multiplier = None, log_every = 0, tag = ""):
+
+def run_stage(optimiser, trainable, steps, base_learning_rate, learning_rate_multiplier=None, log_every=0, tag=""):
     
     if learning_rate_multiplier is None:
         learning_rate_multiplier = {}
@@ -249,7 +246,7 @@ def run_stage(optimiser: ConsistentSQOptimization, trainable, steps, learning_ra
         parameter.requires_grad_(True)
 
         if name in trainable and name not in optimiser.frozen:
-            learning_rate = BASE_LEARNING_RATE.get(name, 2e-3) * learning_rate_multiplier.get(name, 1.0)
+            learning_rate = base_learning_rate.get(name, 2e-3) * learning_rate_multiplier.get(name, 1.0)
             groups.append({"params": [parameter], "lr": learning_rate})
 
     if not groups or steps <= 0:
@@ -322,7 +319,7 @@ def evaluate(optimiser):
 
 
 @torch.no_grad()
-def surface_labels(optimiser: ConsistentSQOptimization) -> np.ndarray:
+def surface_labels(optimiser):
     """
     Associate points with primitives
     """
@@ -330,7 +327,7 @@ def surface_labels(optimiser: ConsistentSQOptimization) -> np.ndarray:
     distances[~optimiser.exist_mask[0]] = float("inf") #don't want to use unused slots (set it to infinity)
     return torch.argmin(distances, dim=0).cpu().numpy() #associate points with closest primitive
 
-def kabsch(source: np.ndarray, target: np.ndarray):
+def kabsch(source, target):
     """
     moving primitives from frame to frame without deforming them
     kabsch algorithm
